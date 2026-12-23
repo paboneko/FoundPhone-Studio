@@ -243,6 +243,8 @@ export function NeteaseSkin(p: Props) {
 export function YouTubeSkin(p: Props) {
   const { tab, setTab, q, setQ, items } = useContent(p, "首页");
   const [category, setCategory] = useState("全部");
+  const categoryOf = (folder: string) => folder === "生活" ? "音乐" : folder;
+  const categories = [...new Set(groupItems(items).filter((g) => g !== "未分类").map(categoryOf))];
   const list = items.filter((i) =>
     tab === "Shorts"
       ? i.folder === "Shorts"
@@ -250,24 +252,22 @@ export function YouTubeSkin(p: Props) {
         ? i.folder === "订阅"
         : tab === "播放列表"
           ? i.favorite || i.folder === "播放列表"
-          : category === "全部" || i.folder === category,
+          : category === "全部" || categoryOf(i.folder) === category,
   );
   return (
     <div className="catalog-skin youtube-ui">
       <Header p={p} />
       <SearchBox value={q} set={setQ} />
       <div className="youtube-chips">
-        {["全部", ...groupItems(items).filter((g) => g !== "未分类")].map(
-          (g) => (
-            <button
-              className={category === g ? "selected" : ""}
-              key={g}
-              onClick={() => setCategory(g)}
-            >
-              {g}
-            </button>
-          ),
-        )}
+        {["全部", ...categories].map((g) => (
+          <button
+            className={category === g ? "selected" : ""}
+            key={g}
+            onClick={() => setCategory(g)}
+          >
+            {g}
+          </button>
+        ))}
       </div>
       <div className="catalog-scroll">
         <div className={tab === "Shorts" ? "youtube-shorts" : "youtube-videos"}>
