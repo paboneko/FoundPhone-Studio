@@ -710,7 +710,7 @@
       },
       {
         "id": "yt-2",
-        "title": "简单的拉面做法",
+        "title": "黄春教你做最美味的拉面",
         "body": "十分钟就能完成的一人份晚餐。",
         "time": "2026-09-09 18:40",
         "sender": "오늘의 한끼",
@@ -718,7 +718,8 @@
         "meta": {
           "views": "86K",
           "duration": "08:12"
-        }
+        },
+        "media": "https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/download.png"
       },
       {
         "id": "yt-3",
