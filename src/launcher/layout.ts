@@ -53,12 +53,43 @@ export function ensureAppStore(work: Work): Work {
         ],
       };
 }
+function seedFoundPhoneHomeLayout(layout: DeviceLayout): DeviceLayout {
+  const dockIds = new Set(["settings", "clock", "kakao", "photos"]);
+  const secondPage = ["twitter", "instagram", "spotify", "netflix", "youtube"];
+  for (const app of layout.apps) {
+    if (dockIds.has(app.id)) {
+      app.installed = true;
+      app.visible = true;
+      app.dock = true;
+      app.folder = "";
+    }
+    if (secondPage.includes(app.id)) {
+      app.installed = true;
+      app.visible = true;
+      app.dock = false;
+      app.folder = "";
+    }
+  }
+  layout.positions = {};
+  secondPage.forEach((id, index) => {
+    layout.positions[id] = { page: 1, x: index % 4, y: Math.floor(index / 4) };
+  });
+  layout.order = [
+    ...layout.apps
+      .filter((app) => app.installed && app.visible && !app.dock && !secondPage.includes(app.id))
+      .map((app) => app.id),
+    ...secondPage,
+  ];
+  layout.previewLayoutRevision = 1;
+  return layout;
+}
 export function defaultLayout(input: Work): DeviceLayout {
   const w = ensureAppStore(input);
-  return {
+  const layout: DeviceLayout = {
     version: 1,
     workId: w.id,
-    previewLayoutRevision: w.id === "ui-test-phone-v2" ? 1 : 0,
+    previewLayoutRevision:
+      w.id === "seoul-autumn-found-phone" || w.id === "ui-test-phone-v2" ? 1 : 0,
     apps: structuredClone(w.apps)
       .sort((a, b) => (a.id === "appstore" ? -1 : b.id === "appstore" ? 1 : 0))
       .map((a) =>
@@ -71,6 +102,9 @@ export function defaultLayout(input: Work): DeviceLayout {
     cleared: [],
     positions: {},
   };
+  return w.id === "seoul-autumn-found-phone"
+    ? seedFoundPhoneHomeLayout(layout)
+    : layout;
 }
 export function validateLayout(raw: unknown, input: Work) {
   const w = ensureAppStore(input);
@@ -99,6 +133,7 @@ export function validateLayout(raw: unknown, input: Work) {
         app.folder = "";
       }
     }
+    if (layout.previewLayoutRevision < 1) seedFoundPhoneHomeLayout(layout);
   } else {
     const store = layout.apps.find((a) => a.id === "appstore");
     if (store) {
