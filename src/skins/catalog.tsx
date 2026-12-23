@@ -1,5 +1,6 @@
 import { lazy, type ComponentType } from "react";
 import type { SkinProps } from "../AppSkins";
+import { ChatGPTSkin } from "./MessagingSkins";
 const system = () => import("./SystemSkins");
 const messaging = () => import("./MessagingSkins");
 const social = () => import("./SocialSkins");
@@ -14,7 +15,7 @@ const mymy = () => import("../vendor/mymy/Apps");
 export const catalogSkins = {
   kakao: skin(mymy, "MymyKakao"),
   naver: skin(system, "SafariSkin"),
-  chatgpt: skin(messaging, "MessagesSkin"),
+  chatgpt: ChatGPTSkin,
   instagram: skin(mymy, "MymyInstagram"),
   phone: skin(system, "PhoneSkin"),
   contacts: skin(system, "ContactsSkin"),
