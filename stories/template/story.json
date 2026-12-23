@@ -9,7 +9,7 @@
     "date": "2026-09-03",
     "time": "09:41",
     "passcode": "0325",
-    "wallpaper": "https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/download.jpg",
+    "wallpaper": "https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/wallpaper.jpg",
     "theme": "light",
     "battery": 87,
     "network": "5G",
@@ -669,7 +669,7 @@
       },
       {
         "id": "nf-2",
-        "title": "Moving 异能",
+        "title": "无敌破坏王2",
         "body": "一群拥有特殊能力的人试着守护彼此。",
         "time": "2026-09-09 22:40",
         "sender": "Netflix",
@@ -678,7 +678,8 @@
           "year": "2023",
           "genre": "动作 · 奇幻",
           "duration": "1季"
-        }
+        },
+        "media": "https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/download.jpg"
       },
       {
         "id": "nf-3",
