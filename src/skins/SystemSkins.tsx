@@ -857,7 +857,7 @@ export function MapsSkin(p: Props) {
   const { q, setQ, items } = useContent(p, "地点");
   return (
     <div className="catalog-skin native-maps">
-      <Header p={p} />
+      <Header p={{ ...p, name: "地图" }} />
       <LocationMap items={items} onItem={p.onItem} />
       <div className="map-sheet">
         <SearchBox value={q} set={setQ} placeholder="搜索虚构地点" />
