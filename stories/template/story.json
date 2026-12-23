@@ -21,7 +21,7 @@
       "name": "设置",
       "installed": true,
       "visible": true,
-      "dock": false,
+      "dock": true,
       "folder": "",
       "icon": ""
     },
@@ -30,7 +30,7 @@
       "name": "时钟",
       "installed": true,
       "visible": true,
-      "dock": false,
+      "dock": true,
       "folder": "",
       "icon": ""
     },
@@ -93,7 +93,16 @@
       "name": "KakaoTalk",
       "installed": true,
       "visible": true,
-      "dock": false,
+      "dock": true,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "photos",
+      "name": "相册",
+      "installed": true,
+      "visible": true,
+      "dock": true,
       "folder": "",
       "icon": ""
     },
