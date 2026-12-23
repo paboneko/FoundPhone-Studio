@@ -81,7 +81,15 @@ function DrawnArtwork({ id, date }: { id: string; date?: string }) {
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
   };
-  if (id === "phone" || id === "messages") {
+  if (id === "chatgpt") {
+    background = "#fff";
+    art = (
+      <g fill="none" stroke="#111" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M32 12c-5-6-15-4-17 4-8 1-12 10-7 16-3 8 3 16 11 16 4 7 14 7 18 0 8 1 14-7 11-15 5-7 1-17-7-18-2-8-12-10-18-3Z" />
+        <path d="M32 12v40M15 20l34 20M15 44l34-20M21 15l22 34M43 15L21 49" />
+      </g>
+    );
+  } else if (id === "phone" || id === "messages") {
     background = "#23d553";
     art =
       id === "phone" ? (
