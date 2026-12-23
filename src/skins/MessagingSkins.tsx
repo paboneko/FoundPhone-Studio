@@ -505,53 +505,106 @@ export function MessengerSkin(p: Props) {
 
 export function ChatGPTSkin(p: Props) {
   const { q, setQ, items } = useContent(p, "对话");
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const conversations = [...new Set(items.map((i) => i.title))];
   const current = p.thread;
   const messages = items.filter((i) => i.title === current);
+  const latest = (name: string) => items.filter((i) => i.title === name).at(-1);
   return (
     <div className="catalog-skin chatgpt-native">
-      <header className="app-nav catalog-nav">
-        <button aria-label="返回" onClick={() => current ? p.onThread("") : p.onBack()}>
-          <span>‹</span>
+      <header className="chatgpt-topbar">
+        <button aria-label="打开聊天记录" onClick={() => setHistoryOpen(!historyOpen)}>
+          <span className="chatgpt-menu-glyph"><i /><i /></span>
         </button>
-        <strong>{current || "ChatGPT"}</strong>
-        <div><span>GPT</span></div>
+        <button className="chatgpt-model" onClick={() => setHistoryOpen(false)}>
+          ChatGPT <ChevronDown size={13} />
+        </button>
+        <button aria-label="新建对话" onClick={() => { p.onThread(""); setHistoryOpen(false); }}>
+          <SquarePen size={19} />
+        </button>
       </header>
-      {current ? (
-        <>
-          <div className="catalog-scroll chatgpt-thread">
-            <div className="chatgpt-intro">ChatGPT</div>
-            {messages.map((i) => (
-              <article key={i.id} className={i.outgoing ? "chatgpt-user" : "chatgpt-assistant"}>
-                <small>{i.outgoing ? "你" : "ChatGPT"} · {i.time.slice(5, 16)}</small>
-                <p>{i.body}</p>
-              </article>
-            ))}
+      {historyOpen ? (
+        <div className="chatgpt-history">
+          <div className="chatgpt-history-tools">
+            <label><Search size={15} /><input aria-label="搜索对话" placeholder="搜索" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <button aria-label="关闭聊天记录" onClick={() => setHistoryOpen(false)}>完成</button>
           </div>
-          <div className="catalog-composer">
-            <Plus size={19} />
-            <NativeComposer creator={p.creator} onAdd={p.onAdd} />
-            <Send size={18} />
-          </div>
-        </>
-      ) : (
-        <div className="catalog-scroll">
-          <div className="chatgpt-welcome">
-            <h1>有什么可以帮忙的？</h1>
-            <p>你的对话</p>
-          </div>
-          <SearchBox value={q} set={setQ} placeholder="搜索对话" />
-          {conversations.filter((name) => name.includes(q)).map((name) => {
-            const last = items.filter((i) => i.title === name).at(-1)!;
+          <div className="chatgpt-history-label">最近</div>
+          {conversations.filter((name) => name.toLowerCase().includes(q.toLowerCase())).map((name) => {
+            const last = latest(name);
+            if (!last) return null;
             return (
-              <button className="chat-row" key={name} onClick={() => p.onThread(name)}>
-                <MessageCircle size={19} />
+              <button className="chatgpt-history-row" key={name} onClick={() => { p.onThread(name); setHistoryOpen(false); }}>
+                <MessageCircle size={17} />
                 <span><strong>{name}</strong><small>{last.body}</small></span>
-                <small>{last.time.slice(5, 10)}</small>
               </button>
             );
           })}
           {!conversations.length && <Empty items={items} />}
+          <div className="chatgpt-history-footer">ChatGPT · 对话记录</div>
+        </div>
+      ) : current ? (
+        <>
+          <div className="catalog-scroll chatgpt-thread">
+            <div className="chatgpt-model-note">ChatGPT</div>
+            {messages.map((i) => (
+              <article key={i.id} className={i.outgoing ? "chatgpt-turn chatgpt-user-turn" : "chatgpt-turn chatgpt-assistant-turn"}>
+                {i.outgoing ? (
+                  <div className="chatgpt-user-bubble">{i.body}</div>
+                ) : (
+                  <>
+                    <div className="chatgpt-assistant-mark"><Sparkles size={15} /></div>
+                    <div className="chatgpt-answer">
+                      <p>{i.body}</p>
+                      <div className="chatgpt-answer-actions" aria-label="回答操作">
+                        <span title="复制"><Copy size={13} /></span>
+                        <span title="赞"><ThumbsUp size={13} /></span>
+                        <span title="踩"><ThumbsDown size={13} /></span>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </article>
+            ))}
+          </div>
+          <div className="chatgpt-composer-wrap">
+            <div className="chatgpt-composer">
+              <button aria-label="添加附件"><Plus size={19} /></button>
+              <NativeComposer creator={p.creator} onAdd={p.onAdd} />
+              <button className="chatgpt-voice" aria-label="语音输入"><AudioLines size={19} /></button>
+            </div>
+            <small>ChatGPT 也可能会犯错。请核查重要信息。</small>
+          </div>
+        </>
+      ) : (
+        <div className="chatgpt-home">
+          <div className="chatgpt-greeting">
+            <div className="chatgpt-greeting-mark"><Sparkles size={25} /></div>
+            <h1>有什么可以帮忙的？</h1>
+          </div>
+          <div className="chatgpt-home-spacer" />
+          <div className="chatgpt-composer-wrap">
+            <div className="chatgpt-composer">
+              <button aria-label="添加附件"><Plus size={19} /></button>
+              <NativeComposer creator={p.creator} onAdd={p.onAdd} />
+              <button className="chatgpt-voice" aria-label="语音输入"><AudioLines size={19} /></button>
+            </div>
+            <small>ChatGPT 也可能会犯错。请核查重要信息。</small>
+          </div>
+          <div className="chatgpt-recent">
+            <div>最近的对话</div>
+            {conversations.map((name) => {
+              const last = latest(name);
+              if (!last) return null;
+              return (
+                <button className="chatgpt-recent-row" key={name} onClick={() => p.onThread(name)}>
+                  <span><strong>{name}</strong><small>{last.body}</small></span>
+                  <span>›</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
     </div>
