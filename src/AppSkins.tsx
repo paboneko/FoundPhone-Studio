@@ -59,10 +59,10 @@ function Avatar({
 }) {
   return (
     <span className={`skin-avatar ${round ? "round" : ""}`}>
-      {safeMedia(src)?.startsWith("data:image/") ? (
+      {safeMedia(src) ? (
         <img src={safeMedia(src)} alt="" />
       ) : (
-        name.slice(0, 1)
+        <img src="https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/download.jpg" alt="" />
       )}
     </span>
   );
