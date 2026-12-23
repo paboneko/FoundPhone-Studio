@@ -49,7 +49,7 @@ export type SkinProps = {
   onThread: (s: string) => void;
 };
 function Avatar({
-  name,
+  name: _name,
   round = false,
   src = "",
 }: {
