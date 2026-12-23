@@ -12,6 +12,7 @@ import {
   Plus,
   Sunrise,
   CloudSun,
+  Moon,
   Droplet,
   Wind,
   Map,
@@ -380,6 +381,8 @@ export function WeatherSkin(p: Props) {
   const item = p.items[index] || p.items[0],
     hourly = listMeta(item, "hourly"),
     daily = listMeta(item, "daily");
+  const hour = Number(item?.time.slice(11, 13));
+  const daytime = hour >= 6 && hour < 18;
   const read = () => {
     if (item) {
       if (p.creator || item.password) p.onItem(item);
@@ -390,7 +393,7 @@ export function WeatherSkin(p: Props) {
     <div
       className="catalog-skin native-weather calibrated-weather"
       data-empty={!item}
-      data-daytime={(() => { const hour = Number(item?.time.slice(11, 13)); return hour >= 6 && hour < 18; })()}
+      data-daytime={daytime ? "true" : "false"}
     >
       <div className="weather-stars" aria-hidden="true" />
       <div className="weather-native-scroll">
@@ -403,7 +406,7 @@ export function WeatherSkin(p: Props) {
             <span>最低 {meta(item, "low", "—")}°</span>
           </div>
           <p>{meta(item, "condition", "暂无天气数据")}</p>
-          <CloudSun className="weather-moon-art" size={55} />
+          {daytime ? <CloudSun className="weather-moon-art" size={55} /> : <Moon className="weather-moon-art" size={55} />}
         </section>
         <button
           className="weather-native-card weather-air-quality"
