@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import type { Item } from "../schema";
+const DEFAULT_SOCIAL_AVATAR = "https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/download.jpg";
 import {
   Avatar,
   Empty,
@@ -57,7 +58,7 @@ function Actions({ p, item }: { p: Props; item: Item }) {
 function PostHeader({ item, p }: { item: Item; p: Props }) {
   return (
     <button className="social-author" onClick={() => p.onItem(item)}>
-      <Avatar name={item.sender} />
+      <Avatar src={DEFAULT_SOCIAL_AVATAR} name={item.sender} />
       <span>
         <strong>{item.sender}</strong>
         <small>{meta(item, "handle", item.time)}</small>
@@ -109,7 +110,7 @@ export function WeiboSkin(p: Props) {
       <div className="catalog-scroll">
         {tab === "我" ? (
           <div className="weibo-profile">
-            <Avatar name={p.owner ?? "我"} />
+            <Avatar src={DEFAULT_SOCIAL_AVATAR} name={p.owner ?? "我"} />
             <h2>{p.owner ?? "我"}</h2>
             <span>{items.length} 条微博</span>
           </div>
@@ -167,7 +168,7 @@ export function XSkin(p: Props) {
           .filter((i) => tab === "为你推荐" || i.folder === "正在关注")
           .map((i) => (
             <article className="x-post" key={i.id}>
-              <Avatar name={i.sender} />
+              <Avatar src={DEFAULT_SOCIAL_AVATAR} name={i.sender} />
               <div>
                 <button className="x-byline" onClick={() => p.onItem(i)}>
                   <strong>{i.sender}</strong>
@@ -213,7 +214,7 @@ export function ThreadsSkin(p: Props) {
         ).map((i) => (
           <article className="threads-post" key={i.id}>
             <div className="thread-avatar">
-              <Avatar name={i.sender} />
+              <Avatar src={DEFAULT_SOCIAL_AVATAR} name={i.sender} />
               <i />
             </div>
             <div>
@@ -264,7 +265,7 @@ export function FacebookSkin(p: Props) {
               disabled={!p.creator}
               onClick={p.onAdd}
             >
-              <Avatar name={p.owner ?? "我"} />
+              <Avatar src={DEFAULT_SOCIAL_AVATAR} name={p.owner ?? "我"} />
               分享新动态
             </button>
             <div className="fb-stories">
@@ -295,7 +296,7 @@ export function FacebookSkin(p: Props) {
                 key={s}
                 onClick={() => p.onItem(items.find((i) => i.sender === s)!)}
               >
-                <Avatar name={s} />
+                <Avatar src={DEFAULT_SOCIAL_AVATAR} name={s} />
                 <strong>{s}</strong>
               </button>
             ))}
@@ -304,7 +305,7 @@ export function FacebookSkin(p: Props) {
           <>
             <div className="fb-cover" />
             <div className="fb-profile">
-              <Avatar name={p.owner ?? "我"} />
+              <Avatar src={DEFAULT_SOCIAL_AVATAR} name={p.owner ?? "我"} />
               <h1>{p.owner ?? "我"}</h1>
             </div>
             {items
@@ -355,7 +356,7 @@ export function RedbookSkin(p: Props) {
               <Media item={i} />
               <strong>{i.title}</strong>
               <div>
-                <Avatar name={i.sender} />
+                <Avatar src={DEFAULT_SOCIAL_AVATAR} name={i.sender} />
                 <small>{i.sender}</small>
                 <Heart size={12} />
                 <small>{i.likes}</small>
@@ -614,7 +615,7 @@ export function SnapchatSkin(p: Props) {
           <div className="snap-chats">
             {list.map((x) => (
               <button key={x.id} onClick={() => p.onItem(x)}>
-                <Avatar name={x.sender} />
+                <Avatar src={DEFAULT_SOCIAL_AVATAR} name={x.sender} />
                 <div>
                   <strong>{x.sender}</strong>
                   <small>{x.body}</small>
@@ -627,7 +628,7 @@ export function SnapchatSkin(p: Props) {
           <>
             <Media item={i} />
             <button className="snap-author" onClick={() => p.onItem(i)}>
-              <Avatar name={i.sender} />
+              <Avatar src={DEFAULT_SOCIAL_AVATAR} name={i.sender} />
               {i.sender}
             </button>
             <button
