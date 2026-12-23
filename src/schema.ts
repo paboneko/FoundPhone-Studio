@@ -196,9 +196,7 @@ export function validateWork(input: unknown): Work {
   return workSchema.parse(input);
 }
 export function safeMedia(value: string) {
-  return /^data:(image\/(png|jpeg|webp|gif)|audio\/(mpeg|mp3|wav|ogg|webm|mp4)|video\/(mp4|webm));base64,[a-zA-Z0-9+/=\s]+$/.test(
-    value,
-  )
-    ? value
-    : "";
+  const dataUrl = /^data:(image\/(png|jpeg|webp|gif)|audio\/(mpeg|mp3|wav|ogg|webm|mp4)|video\/(mp4|webm));base64,[a-zA-Z0-9+/=\s]+$/.test(value);
+  const repositoryImage = /^https:\/\/raw\.githubusercontent\.com\/paboneko\/FoundPhone-Studio\/main\/[a-f0-9-]+\.jpg$/i.test(value);
+  return dataUrl || repositoryImage ? value : "";
 }
