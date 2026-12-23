@@ -197,6 +197,6 @@ export function validateWork(input: unknown): Work {
 }
 export function safeMedia(value: string) {
   const dataUrl = /^data:(image\/(png|jpeg|webp|gif)|audio\/(mpeg|mp3|wav|ogg|webm|mp4)|video\/(mp4|webm));base64,[a-zA-Z0-9+/=\s]+$/.test(value);
-  const repositoryImage = /^https:\/\/raw\.githubusercontent\.com\/paboneko\/FoundPhone-Studio\/main\/(?:[a-f0-9-]+|微信图片_20261223205855_(?:32|33|34)_2151)\.jpg$/i.test(value);
+  const repositoryImage = /^https:\/\/raw\.githubusercontent\.com\/paboneko\/FoundPhone-Studio\/main\/(?:[a-f0-9-]+|微信图片_20261223205855_(?:32|33|34)_2151)\.jpg$/i.test(value) || value === "https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/download.webp";
   return dataUrl || repositoryImage ? value : "";
 }
