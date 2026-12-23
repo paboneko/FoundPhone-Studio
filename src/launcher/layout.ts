@@ -34,6 +34,7 @@ export type DeviceLayout = z.infer<typeof layoutSchema>;
 export type Widget = z.infer<typeof widgetSchema>;
 export type AppConfig = Work["apps"][number];
 export function ensureAppStore(work: Work): Work {
+  if (work.id === "seoul-autumn-found-phone") return work;
   return work.apps.some((a) => a.id === "appstore")
     ? work
     : {
@@ -88,11 +89,23 @@ export function validateLayout(raw: unknown, input: Work) {
   layout.apps.push(
     ...w.apps.filter((a) => !layout.apps.some((b) => b.id === a.id)),
   );
-  const store = layout.apps.find((a) => a.id === "appstore");
-  if (store) {
-    store.installed = true;
-    store.visible = true;
-    store.folder = "";
+  if (w.id === "seoul-autumn-found-phone") {
+    const allowed = new Set(w.apps.filter((a) => a.installed).map((a) => a.id));
+    for (const app of layout.apps) {
+      if (!allowed.has(app.id)) {
+        app.installed = false;
+        app.visible = false;
+        app.dock = false;
+        app.folder = "";
+      }
+    }
+  } else {
+    const store = layout.apps.find((a) => a.id === "appstore");
+    if (store) {
+      store.installed = true;
+      store.visible = true;
+      store.folder = "";
+    }
   }
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
     const visibleApps = ["wechat", "douyin"];
