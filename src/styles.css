@@ -4918,3 +4918,7 @@ label {
   background: #e34f58;
   transform: rotate(135deg);
 }
+
+.wallpaper-custom .wallpaper-orb {
+  display: none;
+}
