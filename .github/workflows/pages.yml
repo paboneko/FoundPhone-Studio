@@ -1,7 +1,7 @@
 name: Validate and deploy Pages
 on:
   push:
-    branches: [main]
+    branches: [main, story/seoul-phone-2026-09-10]
   workflow_dispatch:
 permissions:
   contents: read

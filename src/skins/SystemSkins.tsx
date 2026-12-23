@@ -409,9 +409,10 @@ export function NotesSkin(p: Props) {
   );
 }
 export function CalendarSkin(p: Props) {
-  const [month, setMonth] = useState(8),
-    [year, setYear] = useState(2026),
-    [day, setDay] = useState(1);
+  const initialDate = p.items[0]?.time.slice(0, 10) || "2026-09-01";
+  const [month, setMonth] = useState(() => Number(initialDate.slice(5, 7)) - 1),
+    [year, setYear] = useState(() => Number(initialDate.slice(0, 4))),
+    [day, setDay] = useState(() => Number(initialDate.slice(8, 10)));
   const prefix = `${year}-${String(month + 1).padStart(2, "0")}`;
   const list = p.items.filter((i) =>
     i.time.startsWith(`${prefix}-${String(day).padStart(2, "0")}`),
@@ -535,7 +536,10 @@ export function MailSkin(p: Props) {
 }
 export function ClockSkin(p: Props) {
   const { tab, setTab, items } = useContent(p, "闹钟");
-  const [enabled, setEnabled] = useSkinState<string[]>(p, "alarms", []),
+  const initialEnabled = p.items
+    .filter((i) => meta(i, "enabled") === "true")
+    .map((i) => i.id);
+  const [enabled, setEnabled] = useSkinState<string[]>(p, "alarms", initialEnabled),
     [seconds, setSeconds] = useState(0),
     [running, setRunning] = useState(false);
   useEffect(() => {

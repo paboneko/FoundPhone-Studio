@@ -176,6 +176,8 @@ const definitions: [
     MessageCircle,
     ["好友", "聊天"],
   ],
+  ["naver", "NAVER", "document", "#1f9d68", Globe, ["搜索", "发现"]],
+  ["chatgpt", "ChatGPT", "messaging", "#10a37f", MessageCircle, ["对话"]],
   ["appstore", "App Store", "system", "#087cff", ShoppingBag, ["搜索"]],
   ["threads", "Threads", "social", "#4d5150", AtSign, ["动态", "回复"]],
 ];
