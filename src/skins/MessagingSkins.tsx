@@ -501,3 +501,59 @@ export function MessengerSkin(p: Props) {
     </div>
   );
 }
+
+
+export function ChatGPTSkin(p: Props) {
+  const { q, setQ, items } = useContent(p, "对话");
+  const conversations = [...new Set(items.map((i) => i.title))];
+  const current = p.thread;
+  const messages = items.filter((i) => i.title === current);
+  return (
+    <div className="catalog-skin chatgpt-native">
+      <header className="app-nav catalog-nav">
+        <button aria-label="返回" onClick={() => current ? p.onThread("") : p.onBack()}>
+          <span>‹</span>
+        </button>
+        <strong>{current || "ChatGPT"}</strong>
+        <div><span>GPT</span></div>
+      </header>
+      {current ? (
+        <>
+          <div className="catalog-scroll chatgpt-thread">
+            <div className="chatgpt-intro">ChatGPT</div>
+            {messages.map((i) => (
+              <article key={i.id} className={i.outgoing ? "chatgpt-user" : "chatgpt-assistant"}>
+                <small>{i.outgoing ? "你" : "ChatGPT"} · {i.time.slice(5, 16)}</small>
+                <p>{i.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="catalog-composer">
+            <Plus size={19} />
+            <NativeComposer creator={p.creator} onAdd={p.onAdd} />
+            <Send size={18} />
+          </div>
+        </>
+      ) : (
+        <div className="catalog-scroll">
+          <div className="chatgpt-welcome">
+            <h1>有什么可以帮忙的？</h1>
+            <p>你的对话</p>
+          </div>
+          <SearchBox value={q} set={setQ} placeholder="搜索对话" />
+          {conversations.filter((name) => name.includes(q)).map((name) => {
+            const last = items.filter((i) => i.title === name).at(-1)!;
+            return (
+              <button className="chat-row" key={name} onClick={() => p.onThread(name)}>
+                <MessageCircle size={19} />
+                <span><strong>{name}</strong><small>{last.body}</small></span>
+                <small>{last.time.slice(5, 10)}</small>
+              </button>
+            );
+          })}
+          {!conversations.length && <Empty items={items} />}
+        </div>
+      )}
+    </div>
+  );
+}
