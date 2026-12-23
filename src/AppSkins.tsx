@@ -409,6 +409,7 @@ export function WeChatSkin(p: SkinProps) {
                   <Avatar
                     name={c}
                     src={p.items.find((i) => i.sender === c)?.avatar}
+                    round
                   />
                   {c}
                 </button>
