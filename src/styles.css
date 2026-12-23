@@ -3818,6 +3818,14 @@ label {
 .skin-avatar.round {
   border-radius: 50%;
   background: #c0c5ca;
+  overflow: hidden;
+}
+.skin-avatar > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
 }
 .wx-nav {
   background: #ededed;
