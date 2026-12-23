@@ -1,14 +1,22 @@
 import { QQThread } from "./QQThread";
 import { NativeComposer } from "../DeviceSystem";
 import {
+  AudioLines,
   CheckCheck,
+  ChevronDown,
   Compass,
+  Copy,
   Hash,
   MessageCircle,
   Mic,
   Phone,
   Plus,
+  Search,
   Send,
+  Sparkles,
+  SquarePen,
+  ThumbsDown,
+  ThumbsUp,
   Smile,
   Users,
 } from "lucide-react";
