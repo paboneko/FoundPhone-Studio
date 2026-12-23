@@ -67,6 +67,29 @@ function Avatar({
     </span>
   );
 }
+function InstagramPostMedia({ item }: { item: Item }) {
+  let images: string[] = [];
+  try {
+    const parsed: unknown = JSON.parse(item.meta?.images ?? "[]");
+    if (Array.isArray(parsed)) images = parsed.filter((value): value is string => typeof value === "string").map(safeMedia).filter(Boolean);
+  } catch {
+    images = [];
+  }
+  if (images.length < 2) return <ItemMedia item={item} />;
+  return (
+    <div style={{ display: "flex", width: "100%", overflowX: "auto", scrollSnapType: "x mandatory" }}>
+      {images.map((src, index) => (
+        <img
+          key={src}
+          loading="lazy"
+          alt={item.title + " " + (index + 1)}
+          src={src}
+          style={{ flex: "0 0 100%", width: "100%", aspectRatio: "1 / 1", objectFit: "cover", scrollSnapAlign: "start" }}
+        />
+      ))}
+    </div>
+  );
+}
 function ItemMedia({ item }: { item: Item }) {
   const src = safeMedia(item.media);
   return src ? (
@@ -829,7 +852,7 @@ export function InstagramSkin(p: SkinProps) {
                   </button>
                 </div>
                 <button className="ig-post-media" onClick={() => p.onItem(i)}>
-                  <ItemMedia item={i} />
+                  <InstagramPostMedia item={i} />
                 </button>
                 <div className="ig-post-controls">
                   <button
