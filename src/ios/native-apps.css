@@ -501,6 +501,16 @@
   flex: 1;
   min-height: 0;
 }
+.ios18 .calibrated-weather[data-daytime="true"] {
+  background: linear-gradient(180deg, #78bce2 0%, #a9d7e9 54%, #d9e9e6 100%);
+}
+.ios18 .calibrated-weather[data-daytime="true"] .weather-stars {
+  display: none;
+}
+.ios18 .calibrated-weather[data-daytime="true"] .weather-moon-art {
+  color: #fff;
+  opacity: 0.72;
+}
 .ios18 .weather-stars {
   position: absolute;
   inset: -60px 0 0;
