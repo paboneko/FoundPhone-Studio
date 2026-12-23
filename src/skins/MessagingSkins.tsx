@@ -514,7 +514,6 @@ export function MessengerSkin(p: Props) {
 export function ChatGPTSkin(p: Props) {
   const { q, setQ, items } = useContent(p, "对话");
   const [historyOpen, setHistoryOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const conversations = [...new Set(items.map((i) => i.title))];
   const current = p.thread;
   const messages = items.filter((i) => i.title === current);
