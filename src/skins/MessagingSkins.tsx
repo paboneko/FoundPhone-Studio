@@ -592,19 +592,6 @@ export function ChatGPTSkin(p: Props) {
             </div>
             <small>ChatGPT 也可能会犯错。请核查重要信息。</small>
           </div>
-          <div className="chatgpt-recent">
-            <div>最近的对话</div>
-            {conversations.map((name) => {
-              const last = latest(name);
-              if (!last) return null;
-              return (
-                <button className="chatgpt-recent-row" key={name} onClick={() => p.onThread(name)}>
-                  <span><strong>{name}</strong><small>{last.body}</small></span>
-                  <span>›</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
       )}
     </div>
