@@ -52,6 +52,10 @@ import {
   ArrowUp,
   Folder,
   Phone as PhoneIcon,
+  Star,
+  Share2,
+  ThumbsUp,
+  Trash2,
 } from "lucide-react";
 import { getApp, type AppPlugin } from "./registry";
 import {
@@ -952,53 +956,55 @@ function AppContent({
           <small>{pwError}</small>
         </div>
       ) : (
-        <>
-          <small className="detail-meta">
-            {detail.time} · {detail.sender}
-          </small>
-          <h2>{detail.title}</h2>
-          {(detail.media || ["media", "social"].includes(app.engine)) && (
-            <Media item={detail} />
-          )}
-          <RichText value={detail.richText} fallback={detail.body} />
-          {app.id === "naver" && (
-            <section className="naver-comments">
-              <h3>评论区</h3>
-              <p>暂无可用评论</p>
-              <form onSubmit={(e) => { e.preventDefault(); if (naverComment.trim()) setNaverCommentError(true); }}>
-                <textarea aria-label="发表评论" placeholder="写下你的评论…" value={naverComment} onChange={(e) => { setNaverComment(e.target.value); setNaverCommentError(false); }} />
-                <button type="submit" disabled={!naverComment.trim()}>发送评论</button>
-              </form>
-              {naverCommentError && <p className="naver-comment-error" role="status">评论失败，原帖被删除</p>}
-            </section>
-          )}
-          {app.id === "naver" && detail.meta?.url && (
-            <a className="naver-open-article" href={detail.meta.url} target="_blank" rel="noreferrer">
-              打开文章
-            </a>
-          )}
-          <dl className="item-metadata">
-            {getFields(app.id)
-              .filter((f) => detail.meta?.[f.key])
-              .map((f) => (
-                <div key={f.key}>
-                  <dt>{f.label}</dt>
-                  <dd>{detail.meta[f.key]}</dd>
-                </div>
+        {app.id === "naver" ? (
+          <article className="naver-post">
+            <header className="naver-post-toolbar">
+              <span className="naver-back-mark">‹</span>
+              <strong>帖子详情</strong>
+              <span className="naver-toolbar-icons"><Star size={23} /><Share2 size={23} /></span>
+            </header>
+            <div className="naver-post-main">
+              <h2>{detail.title}</h2>
+              <p className="naver-post-byline">由 {detail.sender || "NAVER论坛"} 发布于 {detail.time.replaceAll("-", "/")}</p>
+              {(detail.media || ["media", "social"].includes(app.engine)) && <Media item={detail} />}
+              <div className="naver-post-body"><RichText value={detail.richText} fallback={detail.body} /></div>
+              <section className="naver-comments">
+                <h3>回复</h3>
+                {detail.comments.length ? detail.comments.map((comment, i) => (
+                  <div className="naver-reply" key={i}>
+                    <span className="naver-reply-avatar">评</span>
+                    <div className="naver-reply-content">
+                      <strong>匿名用户</strong>
+                      <small>No.{i + 1}　{detail.time.replaceAll("-", "/")}</small>
+                      <p>{comment}</p>
+                      <div className="naver-reply-actions"><ThumbsUp size={17} /><span>0</span><span>○</span><Trash2 size={16} /></div>
+                    </div>
+                  </div>
+                )) : <p className="naver-empty-replies">暂时还没有回复，来发表第一条吧。</p>}
+                <form className="naver-reply-form" onSubmit={(e) => { e.preventDefault(); if (naverComment.trim()) setNaverCommentError(true); }}>
+                  <textarea aria-label="发表评论" placeholder="写下你的回复…" value={naverComment} onChange={(e) => { setNaverComment(e.target.value); setNaverCommentError(false); }} />
+                  <button type="submit" disabled={!naverComment.trim()}>发送</button>
+                </form>
+                {naverCommentError && <p className="naver-comment-error" role="status">评论失败，原帖被删除</p>}
+              </section>
+              {detail.meta?.url && <a className="naver-open-article" href={detail.meta.url} target="_blank" rel="noreferrer">打开原始链接</a>}
+            </div>
+          </article>
+        ) : (
+          <>
+            <small className="detail-meta">{detail.time} · {detail.sender}</small>
+            <h2>{detail.title}</h2>
+            {(detail.media || ["media", "social"].includes(app.engine)) && <Media item={detail} />}
+            <RichText value={detail.richText} fallback={detail.body} />
+            <dl className="item-metadata">
+              {getFields(app.id).filter((f) => detail.meta?.[f.key]).map((f) => (
+                <div key={f.key}><dt>{f.label}</dt><dd>{detail.meta[f.key]}</dd></div>
               ))}
-          </dl>
-          {detail.folder && (
-            <span className="folder-label">
-              <Folder size={12} />
-              {detail.folder}
-            </span>
-          )}
-          {detail.comments.map((c, i) => (
-            <p key={i} className="comment">
-              {c}
-            </p>
-          ))}
-        </>
+            </dl>
+            {detail.folder && <span className="folder-label"><Folder size={12} />{detail.folder}</span>}
+            {detail.comments.map((comment, i) => <p key={i} className="comment">{comment}</p>)}
+          </>
+        )}
       )}
     </div>
   ) : null;
