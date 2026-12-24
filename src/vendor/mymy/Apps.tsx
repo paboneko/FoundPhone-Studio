@@ -143,9 +143,22 @@ export function MymyKakao(p: SkinProps) {
                   )}
                   <button
                     className={"kzbub" + (m.media ? " kzimg" : "")}
-                    onClick={() => m.meta.local !== "true" && read(p, m)}
+                    onClick={() => {
+                      if (m.meta.local === "true") return;
+                      if (m.meta.url) {
+                        window.open(m.meta.url, "_blank", "noopener,noreferrer");
+                        return;
+                      }
+                      read(p, m);
+                    }}
                   >
-                    {m.media ? <Media item={m} /> : m.body}
+                    {m.meta.url ? (
+                      <span className="kz-link-preview">
+                        <strong>{m.meta.source || "NAVER论坛"}</strong>
+                        <span>{m.meta.linkTitle || m.body}</span>
+                        <small>点击查看帖子 ↗</small>
+                      </span>
+                    ) : m.media ? <Media item={m} /> : m.body}
                   </button>
                   {!m.outgoing && run.last && (
                     <span className="kzt">{m.time.slice(-5)}</span>
