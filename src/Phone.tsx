@@ -975,7 +975,7 @@ function AppContent({
                     <span className="naver-reply-avatar">评</span>
                     <div className="naver-reply-content">
                       <strong>匿名用户</strong>
-                      <small>No.{i + 1}　{detail.time.replaceAll("-", "/")}</small>
+                      <small>No.{i + 1} {detail.time.replaceAll("-", "/")}</small>
                       <p>{comment}</p>
                       <div className="naver-reply-actions"><ThumbsUp size={17} /><span>0</span><span>○</span><Trash2 size={16} /></div>
                     </div>
