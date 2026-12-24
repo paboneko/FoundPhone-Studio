@@ -202,102 +202,6 @@
   ],
   "chats": [
     {
-      "id": "chat-boss",
-      "app": "kakao",
-      "title": "局长",
-      "participants": [
-        "owner",
-        "boss"
-      ],
-      "messages": [
-        {
-          "id": "chat-boss-0",
-          "title": "局长",
-          "body": "今天的资料整理好了吗？",
-          "time": "2026-09-10 08:12",
-          "senderId": "boss"
-        },
-        {
-          "id": "chat-boss-1",
-          "title": "局长",
-          "body": "整理好了，稍后发给您。",
-          "time": "2026-09-10 08:16",
-          "senderId": "owner"
-        },
-        {
-          "id": "chat-boss-2",
-          "title": "局长",
-          "body": "好，辛苦了。",
-          "time": "2026-09-10 08:18",
-          "senderId": "boss"
-        }
-      ]
-    },
-    {
-      "id": "chat-mom",
-      "app": "kakao",
-      "title": "妈妈",
-      "participants": [
-        "owner",
-        "mom"
-      ],
-      "messages": [
-        {
-          "id": "chat-mom-0",
-          "title": "妈妈",
-          "body": "首尔最近是不是开始凉了？出门记得带件外套。",
-          "time": "2026-09-10 08:34",
-          "senderId": "mom"
-        },
-        {
-          "id": "chat-mom-1",
-          "title": "妈妈",
-          "body": "知道啦，今天看起来天气不错。",
-          "time": "2026-09-10 08:38",
-          "senderId": "owner"
-        },
-        {
-          "id": "chat-mom-2",
-          "title": "妈妈",
-          "body": "有空给我打个电话。",
-          "time": "2026-09-10 08:40",
-          "senderId": "mom"
-        }
-      ]
-    },
-    {
-      "id": "chat-junior",
-      "app": "kakao",
-      "title": "后辈",
-      "participants": [
-        "owner",
-        "junior"
-      ],
-      "messages": [
-        {
-          "id": "chat-junior-0",
-          "title": "后辈",
-          "body": "前辈，昨天说的文件我已经重新整理好了。",
-          "time": "2026-09-10 10:06",
-          "senderId": "junior"
-        },
-        {
-          "id": "chat-junior-1",
-          "title": "后辈",
-          "body": "收到，我看一下。辛苦了。",
-          "time": "2026-09-10 10:09",
-          "senderId": "owner"
-        },
-        {
-          "id": "chat-junior-2",
-          "title": "后辈",
-          "body": "有需要修改的地方再告诉我！",
-          "time": "2026-09-10 10:11",
-          "senderId": "junior"
-        }
-      ]
-    },
-    {
       "id": "chat-leechan",
       "app": "kakao",
       "title": "李灿",
@@ -307,24 +211,30 @@
       ],
       "messages": [
         {
-          "id": "chat-leechan-0",
+          "id": "chat-leechan-20260822-0",
           "title": "李灿",
-          "body": "你今天吃饭了吗ㅋㅋ",
-          "time": "2026-09-10 12:21",
+          "body": "然竣你看这个 我刚刷到的",
+          "time": "2026-08-22 19:31",
           "senderId": "leechan"
         },
         {
-          "id": "chat-leechan-1",
+          "id": "chat-leechan-20260822-1",
           "title": "李灿",
-          "body": "还没，正在纠结吃什么。",
-          "time": "2026-09-10 12:24",
-          "senderId": "owner"
+          "body": "那是人类还是动物？",
+          "time": "2026-08-22 19:32",
+          "senderId": "leechan",
+          "kind": "post",
+          "meta": {
+            "url": "https://write.as/10d55p0dgzbf4",
+            "source": "NAVER论坛",
+            "linkTitle": "那是人类还是动物？"
+          }
         },
         {
-          "id": "chat-leechan-2",
+          "id": "chat-leechan-20260822-2",
           "title": "李灿",
-          "body": "那就选一个你最想吃的！",
-          "time": "2026-09-10 12:25",
+          "body": "这个标题也太奇怪了ㅋㅋ",
+          "time": "2026-08-22 19:33",
           "senderId": "leechan"
         }
       ]
@@ -426,27 +336,16 @@
     ],
     "naver": [
       {
-        "id": "naver-hl",
-        "title": "HL研究所遗址 - NAVER搜索",
-        "body": "搜索记录：大邱北部 · HL研究所遗址。已保存相关地点，具体位置以地图标记为准。",
-        "time": "2026-09-10 09:18",
-        "sender": "NAVER",
-        "folder": "书签",
+        "id": "naver-hot-20260822",
+        "title": "那是人类还是动物？",
+        "body": "NAVER论坛 · 热门文章",
+        "time": "2026-08-22 19:32",
+        "sender": "NAVER论坛",
+        "folder": "热门",
         "favorite": true,
+        "kind": "post",
         "meta": {
-          "url": "search.naver.com"
-        }
-      },
-      {
-        "id": "naver-daegu",
-        "title": "大邱天气与交通",
-        "body": "大邱今日天气、公共交通与路线信息。",
-        "time": "2026-09-10 09:20",
-        "sender": "NAVER",
-        "folder": "书签",
-        "favorite": true,
-        "meta": {
-          "url": "naver.com"
+          "url": "https://write.as/10d55p0dgzbf4"
         }
       }
     ],
