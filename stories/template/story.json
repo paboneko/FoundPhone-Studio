@@ -1,7 +1,7 @@
 {
   "scriptVersion": 1,
   "id": "seoul-autumn-found-phone",
-  "title": "9月10日的手机",
+  "title": "一桩谜案的线索簿",
   "description": "以首尔秋日为背景的日常手机，锁屏密码 0325。",
   "revision": 2,
   "phone": {
@@ -385,34 +385,7 @@
         "folder": "日常"
       }
     ],
-    "mail": [
-      {
-        "id": "mail-boss",
-        "title": "今天的资料确认",
-        "body": "今天上午的资料我已经看过了。请按刚才确认的版本继续整理，有问题随时联系。",
-        "time": "2026-09-10 08:05",
-        "sender": "局长",
-        "folder": "收件箱"
-      },
-      {
-        "id": "mail-receipt",
-        "title": "预约确认",
-        "body": "您的预约信息已确认。请在预约时间前查看相关说明。",
-        "time": "2026-09-09 16:42",
-        "sender": "预约服务",
-        "folder": "收件箱",
-        "read": true
-      },
-      {
-        "id": "mail-sent",
-        "title": "资料已整理",
-        "body": "您好，附件内容已按要求整理，请查收。",
-        "time": "2026-09-09 18:10",
-        "sender": "yawnzzn",
-        "folder": "已发送",
-        "read": true
-      }
-    ],
+    "mail": [],
     "maps": [
       {
         "id": "map-hl-site",
