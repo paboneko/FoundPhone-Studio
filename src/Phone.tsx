@@ -956,6 +956,11 @@ function AppContent({
             <Media item={detail} />
           )}
           <RichText value={detail.richText} fallback={detail.body} />
+          {app.id === "naver" && detail.meta?.url && (
+            <a className="naver-open-article" href={detail.meta.url} target="_blank" rel="noreferrer">
+              打开文章
+            </a>
+          )}
           <dl className="item-metadata">
             {getFields(app.id)
               .filter((f) => detail.meta?.[f.key])
