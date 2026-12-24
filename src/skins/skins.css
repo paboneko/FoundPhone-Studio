@@ -4430,3 +4430,159 @@
   .chatgpt-greeting h1 { font-size: 17px; }
   .chatgpt-user-bubble, .chatgpt-answer p { font-size: 12px; }
 }
+
+
+/* NAVER forum-style post detail */
+.naver-post {
+  margin: -14px -14px 0;
+  min-height: 100%;
+  background: #fff;
+  color: #111;
+  font-family: Arial, "Noto Sans SC", sans-serif;
+}
+.naver-post-toolbar {
+  height: 58px;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 34px 1fr 76px;
+  align-items: center;
+  border-bottom: 1px solid #e9e9e9;
+  box-sizing: border-box;
+}
+.naver-post-toolbar > strong {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 750;
+}
+.naver-back-mark { font-size: 34px; line-height: 1; }
+.naver-toolbar-icons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 17px;
+}
+.naver-post-main { padding: 28px 22px 30px; }
+.naver-post-main > h2 {
+  margin: 0 0 25px;
+  color: #111;
+  font-size: 25px;
+  line-height: 1.35;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.naver-post-byline {
+  margin: 0 0 28px;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.naver-post-body {
+  color: #171717;
+  font-size: 17px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.naver-post-body p { margin: 0 0 12px; }
+.naver-comments {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #e8e8e8;
+}
+.naver-comments > h3 {
+  margin: 0 0 20px;
+  color: #111;
+  font-size: 20px;
+  font-weight: 800;
+}
+.naver-empty-replies {
+  margin: 0 0 18px;
+  color: #999;
+  font-size: 13px;
+}
+.naver-reply {
+  display: flex;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+.naver-reply-avatar {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #83cfb4;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+.naver-reply-content { min-width: 0; flex: 1; }
+.naver-reply-content > strong {
+  display: block;
+  margin: 2px 0 5px;
+  color: #333;
+  font-size: 15px;
+}
+.naver-reply-content > small {
+  display: block;
+  color: #999;
+  font-size: 12px;
+}
+.naver-reply-content > p {
+  margin: 12px 0;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.naver-reply-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  color: #999;
+  font-size: 12px;
+}
+.naver-reply-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.naver-reply-form textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 70px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 10px 11px;
+  border: 1px solid #e2e2e2;
+  border-radius: 3px;
+  background: #fafafa;
+  color: #222;
+  font: inherit;
+  font-size: 13px;
+}
+.naver-reply-form button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 3px;
+  background: #83cfb4;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+.naver-reply-form button:disabled { opacity: .45; }
+.naver-comment-error {
+  margin: 10px 0 0;
+  color: #d44;
+  font-size: 12px;
+}
+.naver-open-article {
+  display: inline-block;
+  margin-top: 20px;
+  color: #777;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.dark-phone .naver-post { background: #fff; color: #111; }
