@@ -457,7 +457,7 @@ function PhoneRuntime({
                   onEdit={(item) => onEdit?.(app, item)}
                   onAdd={() => onAdd?.(app)}
                   onBack={() => setApp("")}
-                  onOpenApp={(id) => { setApp(id); setLaunchOrigin("app"); }}
+                  onOpenApp={(id) => { setApp(id); setLaunchOrigin(screenOrigin); }}
                   onSettings={onSettings}
                   onUi={(key, value) => {
                     const current = runtimeRef.current;
