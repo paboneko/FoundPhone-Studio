@@ -457,6 +457,7 @@ function PhoneRuntime({
                   onEdit={(item) => onEdit?.(app, item)}
                   onAdd={() => onAdd?.(app)}
                   onBack={() => setApp("")}
+                  onOpenApp={(id) => { setApp(id); setLaunchOrigin("app"); }}
                   onSettings={onSettings}
                   onUi={(key, value) => {
                     const current = runtimeRef.current;
@@ -865,6 +866,7 @@ function AppContent({
   onEdit,
   onAdd,
   onBack,
+  onOpenApp,
   onSettings,
   onUi,
   work,
@@ -878,6 +880,7 @@ function AppContent({
   onEdit: (item: Item) => void;
   onAdd: () => void;
   onBack: () => void;
+  onOpenApp: (id: string) => void;
   onSettings?: () => void;
   onUi?: (key: string, value: UiValue) => void;
   work: Work;
@@ -889,6 +892,8 @@ function AppContent({
   const [pw, setPw] = useState("");
   const [unlocks, setUnlocks] = useState<string[]>([]);
   const [pwError, setPwError] = useState("");
+  const [naverComment, setNaverComment] = useState("");
+  const [naverCommentError, setNaverCommentError] = useState(false);
   const [likes, setLikes] = useState<string[]>([]);
   const shown = items
     .filter((i) => creator || visible(i, state))
@@ -956,6 +961,17 @@ function AppContent({
             <Media item={detail} />
           )}
           <RichText value={detail.richText} fallback={detail.body} />
+          {app.id === "naver" && (
+            <section className="naver-comments">
+              <h3>评论区</h3>
+              <p>暂无可用评论</p>
+              <form onSubmit={(e) => { e.preventDefault(); if (naverComment.trim()) setNaverCommentError(true); }}>
+                <textarea aria-label="发表评论" placeholder="写下你的评论…" value={naverComment} onChange={(e) => { setNaverComment(e.target.value); setNaverCommentError(false); }} />
+                <button type="submit" disabled={!naverComment.trim()}>发送评论</button>
+              </form>
+              {naverCommentError && <p className="naver-comment-error" role="status">评论失败，原帖被删除</p>}
+            </section>
+          )}
           {app.id === "naver" && detail.meta?.url && (
             <a className="naver-open-article" href={detail.meta.url} target="_blank" rel="noreferrer">
               打开文章
@@ -1006,6 +1022,7 @@ function AppContent({
               onBack={onBack}
               thread={thread}
               onThread={setThread}
+              onOpenApp={onOpenApp}
             />
           </Suspense>
         </div>
