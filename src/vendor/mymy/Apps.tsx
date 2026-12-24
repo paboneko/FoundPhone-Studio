@@ -145,6 +145,10 @@ export function MymyKakao(p: SkinProps) {
                     className={"kzbub" + (m.media ? " kzimg" : "")}
                     onClick={() => {
                       if (m.meta.local === "true") return;
+                      if (m.meta.appTarget) {
+                        p.onOpenApp?.(m.meta.appTarget);
+                        return;
+                      }
                       if (m.meta.url) {
                         window.open(m.meta.url, "_blank", "noopener,noreferrer");
                         return;
