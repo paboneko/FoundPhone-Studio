@@ -956,7 +956,7 @@ function AppContent({
           <small>{pwError}</small>
         </div>
       ) : (
-        {app.id === "naver" ? (
+        app.id === "naver" ? (
           <article className="naver-post">
             <header className="naver-post-toolbar">
               <span className="naver-back-mark">‹</span>
@@ -1004,7 +1004,7 @@ function AppContent({
             {detail.folder && <span className="folder-label"><Folder size={12} />{detail.folder}</span>}
             {detail.comments.map((comment, i) => <p key={i} className="comment">{comment}</p>)}
           </>
-        )}
+        )
       )}
     </div>
   ) : null;
