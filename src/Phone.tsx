@@ -250,6 +250,27 @@ function PhoneRuntime({
   const event = (event: string, target: string) => {
     if (!creator) update(dispatch(work, runtimeRef.current, event, target));
   };
+  const restartStory = () => {
+    if (creator || external) return;
+    const fresh = dispatch(work, initialRuntime(work), "start");
+    noticesSeen.current = 0;
+    appSnapshots.current.clear();
+    update(fresh);
+    deviceLayout.reset();
+    void db.saves
+      .put({ id: work.id, state: fresh })
+      .catch(() => setLoadError("重新开始后存档失败，请检查浏览器存储权限。"));
+    setApp("");
+    setLocked(true);
+    setPinOpen(false);
+    setPinError("");
+    setPanel("");
+    setBanner("");
+    setKeyboard(false);
+    setFolder("");
+    setContextApp("");
+    setRecent([]);
+  };
   const captureApp = () => {
     if (!app) return;
     const current = shell.current?.querySelector<HTMLElement>(".app-screen");
@@ -476,6 +497,7 @@ function PhoneRuntime({
                   onBack={() => setApp("")}
                   onOpenApp={(id) => { setApp(id); setLaunchOrigin(screenOrigin); }}
                   onSettings={onSettings}
+                  onRestart={restartStory}
                   onUi={(key, value) => {
                     const current = runtimeRef.current;
                     update(
@@ -884,6 +906,7 @@ function AppContent({
   onBack,
   onOpenApp,
   onSettings,
+  onRestart,
   onUi,
   work,
 }: {
@@ -898,6 +921,7 @@ function AppContent({
   onBack: () => void;
   onOpenApp: (id: string) => void;
   onSettings?: () => void;
+  onRestart?: () => void;
   onUi?: (key: string, value: UiValue) => void;
   work: Work;
 }) {
@@ -1103,6 +1127,7 @@ function AppContent({
           creator={creator}
           onItem={read}
           onSettings={onSettings}
+          onRestart={onRestart}
         />
       ) : app.id === "calculator" && !detail ? (
         <NativeCalculator
