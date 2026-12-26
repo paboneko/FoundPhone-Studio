@@ -4732,3 +4732,336 @@
   text-decoration: underline;
 }
 .dark-phone .naver-post { background: #fff; color: #111; }
+
+/* NAVER home: soft white portal layout matched to the supplied mobile reference. */
+.naver-home {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f4f6f7;
+  color: #17191b;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+.naver-home-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 10px 16px;
+  scrollbar-width: none;
+}
+.naver-home-scroll::-webkit-scrollbar { display: none; }
+.naver-searchbar {
+  height: 62px;
+  margin: 0 9px 18px;
+  padding: 0 16px 0 19px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 2px solid #19bd78;
+  border-radius: 34px;
+  background: #fff;
+  box-shadow: 0 1px 5px #0a9e641c;
+}
+.naver-logo {
+  color: #03bd69;
+  font-size: 39px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -4px;
+}
+.naver-searchbar input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 16px;
+}
+.naver-searchbar button {
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border: 0;
+  background: none;
+  color: #00a86a;
+}
+.naver-breaking-headline {
+  width: 100%;
+  min-height: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 28px 12px 37px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: #1d2022;
+}
+.naver-breaking-headline > span:first-child {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.naver-breaking-headline strong {
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 750;
+}
+.naver-breaking-headline small {
+  color: #a1a5a9;
+  font-size: 13px;
+}
+.naver-breaking-icon {
+  position: relative;
+  flex: none;
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d3d8dc;
+  border-radius: 50%;
+  color: #df4754;
+}
+.naver-breaking-icon span {
+  position: absolute;
+  right: -5px;
+  bottom: -2px;
+  font-size: 17px;
+  color: #e34b58;
+  text-shadow: 0 0 0 #fff;
+}
+.naver-ad-card {
+  width: 100%;
+  min-height: 166px;
+  margin: 2px 0 14px;
+  padding: 12px 13px 10px 29px;
+  display: grid;
+  grid-template-columns: 96px 1fr 18px;
+  grid-template-rows: 21px 1fr;
+  align-items: center;
+  gap: 3px 10px;
+  border: 0;
+  background: transparent;
+  color: #222;
+  text-align: left;
+}
+.naver-ad-brand {
+  grid-column: 1 / -1;
+  color: #777;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.naver-ad-art {
+  height: 105px;
+  width: 96px;
+  border-radius: 14px 14px 3px 3px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, #f4d8c7 0 18%, transparent 19%), linear-gradient(145deg,#f6e9df,#e3e8e7 70%,#cbd8d4);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.naver-ad-art span {
+  font-size: 48px;
+  text-shadow: 0 2px 8px #8a7b71;
+}
+.naver-ad-art i {
+  position: absolute;
+  left: 7px;
+  bottom: 7px;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: #111a;
+  font-size: 8px;
+  font-style: normal;
+}
+.naver-ad-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.naver-ad-copy strong { font-size: 17px; }
+.naver-ad-copy small { color: #a0a4a8; font-size: 12px; }
+.naver-ad-card > svg { color: #c5c9cc; }
+.naver-weather-strip {
+  min-height: 88px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 2px 10px #25323b0a;
+}
+.naver-weather-strip strong {
+  white-space: nowrap;
+  font-size: 19px;
+  font-weight: 750;
+}
+.naver-weather-strip > span {
+  flex: 1;
+  min-width: 0;
+  color: #9ba2a7;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.naver-weather-strip > svg:last-child { color: #c5cbd0; }
+.naver-tv-section {
+  margin: 0 -10px 15px;
+  padding: 14px 13px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+.naver-tv-heading {
+  flex: none;
+  width: 75px;
+  min-height: 91px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.naver-tv-heading strong {
+  font-size: 13px;
+  line-height: 1.3;
+}
+.naver-tv-heading strong span {
+  color: #ed6b31;
+  font-size: 25px;
+  font-weight: 900;
+}
+.naver-tv-heading small { color: #888; font-size: 10px; }
+.naver-tv-cards {
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.naver-tv-cards button {
+  width: 78px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.naver-tv-thumb {
+  height: 73px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  background: linear-gradient(145deg,#8ba5b7,#d2a8a1);
+}
+.naver-tv-thumb.thumb-1 { background: linear-gradient(145deg,#b8a0a1,#4c4549); }
+.naver-tv-thumb.thumb-2 { background: linear-gradient(145deg,#8bc7ce,#e3c6b4); }
+.naver-tv-thumb.thumb-3 { background: linear-gradient(145deg,#b5a1cb,#5c7895); }
+.naver-tv-cards small {
+  display: block;
+  margin-top: 5px;
+  color: #666;
+  font-size: 10px;
+}
+.naver-news-list {
+  margin: 0 -10px;
+  padding: 16px 16px 24px;
+  background: #fff;
+}
+.naver-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2px 10px;
+}
+.naver-section-title strong { font-size: 17px; }
+.naver-section-title small { color: #a0a4a8; font-size: 11px; }
+.naver-news-row {
+  width: 100%;
+  min-height: 67px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 2px;
+  border: 0;
+  border-top: 1px solid #f0f1f2;
+  background: #fff;
+  color: #202326;
+  text-align: left;
+}
+.naver-news-mark {
+  width: 39px;
+  height: 39px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #f0f7f3;
+  color: #03a96b;
+}
+.naver-news-row > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.naver-news-row strong {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.naver-news-row small { color: #a0a4a8; font-size: 10px; }
+.naver-news-row > svg { color: #c3c8cb; }
+.naver-bottom-nav {
+  height: 74px;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 14px 4px;
+  border-top: 1px solid #eceef0;
+  background: #fff;
+  position: relative;
+  z-index: 3;
+}
+.naver-bottom-nav > button:not(.naver-home-button) {
+  width: 100px;
+  height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 0;
+  background: transparent;
+  color: #9ba3aa;
+}
+.naver-bottom-nav > button small { font-size: 10px; }
+.naver-bottom-nav > button.active { color: #00ae70; }
+.naver-bottom-nav .naver-home-button {
+  width: 62px;
+  height: 62px;
+  margin-top: -20px;
+  border: 8px solid #fff;
+  border-radius: 50%;
+  background: #08c79b;
+  box-shadow: 0 1px 9px #00000017;
+  color: white;
+  font-size: 29px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+.naver-home-button span { transform: translateY(-1px); }
