@@ -197,12 +197,6 @@ export function MymyKakao(p: SkinProps) {
               e.preventDefault();
               if (draft.trim()) {
                 const body = draft.trim();
-                const addMessage = (text: string, sender: string, direction: string, clock: string) => {
-                  setSent((previous) => [
-                    ...previous,
-                    JSON.stringify(["李灿", text, "2026-09-03 " + clock, sender, direction]),
-                  ]);
-                };
                 if (p.thread === "李灿" && leeFlow.startsWith("reply-")) {
                   const step = Number(leeFlow.slice(-1));
                   const playerClock = ["09:43", "09:45", "09:48"][step - 1];
@@ -216,11 +210,26 @@ export function MymyKakao(p: SkinProps) {
                     "对啊 所以我没来得及回复你就赶快汇报给上面了 那个帖子太火爆了 会造成不好的影响。",
                     "？我们这边没有删除啊？我去看看怎么回事......",
                   ];
-                  addMessage(body, p.owner || "yawnzzn", "out", playerClock);
+                  const playerMessage = JSON.stringify([
+                    "李灿",
+                    body,
+                    "2026-09-03 " + playerClock,
+                    p.owner || "yawnzzn",
+                    "out",
+                  ]);
+                  const leeMessage = JSON.stringify([
+                    "李灿",
+                    leeReplies[step - 1],
+                    "2026-09-03 " + leeClocks[step - 1],
+                    "李灿",
+                    "in",
+                  ]);
+                  const historyAfterPlayer = [...sent, playerMessage];
+                  setSent(historyAfterPlayer);
                   setDraft("");
                   setLeeFlow("waiting-" + step);
                   window.setTimeout(() => {
-                    addMessage(leeReplies[step - 1], "李灿", "in", leeClocks[step - 1]);
+                    setSent([...historyAfterPlayer, leeMessage]);
                     if (nextDrafts[step - 1]) {
                       setDraft(nextDrafts[step - 1]);
                       setLeeFlow("reply-" + (step + 1));
