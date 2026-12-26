@@ -119,7 +119,7 @@ export function DeviceLock({
                 weekday: "long",
                 timeZone: "UTC",
               }).format(
-                new Date((work.phone.date || "2026-09-01") + "T12:00:00Z"),
+                new Date((work.phone.date || "2026-09-03") + "T12:00:00Z"),
               )}
             </p>
             <h1>{time}</h1>
