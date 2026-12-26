@@ -14,7 +14,7 @@ function skin<T>(load: () => Promise<T>, name: keyof T) {
 const mymy = () => import("../vendor/mymy/Apps");
 export const catalogSkins = {
   kakao: skin(mymy, "MymyKakao"),
-  naver: skin(system, "SafariSkin"),
+  naver: skin(system, "NaverSkin"),
   chatgpt: ChatGPTSkin,
   instagram: skin(mymy, "MymyInstagram"),
   phone: skin(system, "PhoneSkin"),
