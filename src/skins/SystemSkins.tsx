@@ -25,6 +25,14 @@ import {
   Star,
   Users,
   Wallet,
+  Mic,
+  Cloud,
+  ChevronDown,
+  Newspaper,
+  ShoppingBag,
+  PlayCircle,
+  AlertTriangle,
+  Compass,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { download } from "../io";
@@ -938,6 +946,96 @@ export function FindSkin(p: Props) {
         set={setTab}
         icons={[<Users />, <MapPin />]}
       />
+    </div>
+  );
+}
+
+
+export function NaverSkin(p: Props) {
+  const [query, setQuery] = useState("");
+  const [tab, setTab] = useState("首页");
+  const news = p.items.filter((item) => item.folder === "新闻" || item.id.startsWith("naver-"));
+  const featured = news.find((item) => item.id === "naver-breaking-20260903") ?? news[0];
+  const filtered = news.filter((item) =>
+    (item.title + item.body + item.sender).toLowerCase().includes(query.toLowerCase()),
+  );
+  const open = (item: Item) => {
+    p.onRead(item.id);
+    p.onItem(item);
+  };
+  return (
+    <div className="catalog-skin naver-home">
+      <div className="naver-home-scroll">
+        <div className="naver-searchbar">
+          <strong className="naver-logo">N</strong>
+          <input
+            aria-label="NAVER 搜索"
+            placeholder="搜索 NAVER"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <button aria-label="语音搜索"><Mic size={23} /></button>
+        </div>
+        {!query && featured && (
+          <button className="naver-breaking-headline" onClick={() => open(featured)}>
+            <span>
+              <strong>{featured.title}</strong>
+              <small>新闻速报 ›　社会新闻 ›</small>
+            </span>
+            <span className="naver-breaking-icon"><AlertTriangle size={19} /><span>●</span></span>
+          </button>
+        )}
+        <button className="naver-ad-card" onClick={() => setTab("生活")}>
+          <span className="naver-ad-brand">NAVER · 오늘의 추천</span>
+          <span className="naver-ad-art"><span>♡</span><i>LIVE</i></span>
+          <span className="naver-ad-copy"><strong>오늘의 라이프 스타일</strong><small>发现日常生活中的灵感</small></span>
+          <ChevronRight size={22} />
+        </button>
+        <div className="naver-weather-strip">
+          <Cloud size={42} fill="#d6dce2" color="#c5cdd5" />
+          <strong>26.9° 흐림</strong>
+          <span>微尘 16 · 超微尘 11</span>
+          <ChevronDown size={20} />
+        </div>
+        <section className="naver-tv-section">
+          <div className="naver-tv-heading">
+            <strong><span>W.</span> 방송중</strong>
+            <small>正在热播</small>
+          </div>
+          <div className="naver-tv-cards">
+            {["今日热播", "人气综艺", "热门剧集", "精彩片段"].map((title, i) => (
+              <button key={title} onClick={() => setTab("视频")}>
+                <span className={"naver-tv-thumb thumb-" + i}>{["▶", "✦", "♥", "♪"][i]}</span>
+                <small>{title}</small>
+              </button>
+            ))}
+          </div>
+        </section>
+        <section className="naver-news-list">
+          <div className="naver-section-title">
+            <strong>{query ? "搜索结果" : tab === "首页" ? "最新消息" : tab}</strong>
+            <small>{filtered.length} 条</small>
+          </div>
+          {filtered.map((item) => (
+            <button className="naver-news-row" key={item.id} onClick={() => open(item)}>
+              <span className="naver-news-mark"><Newspaper size={20} /></span>
+              <span><strong>{item.title}</strong><small>{item.sender} · {item.time.slice(0, 16)}</small></span>
+              <ChevronRight size={17} />
+            </button>
+          ))}
+        </section>
+      </div>
+      <nav className="naver-bottom-nav">
+        <button onClick={() => setTab("购物·生活")} className={tab === "购物·生活" ? "active" : ""}>
+          <ShoppingBag size={23} /><small>购物·生活</small>
+        </button>
+        <button className="naver-home-button" aria-label="首页" onClick={() => { setTab("首页"); setQuery(""); }}>
+          <span>N</span>
+        </button>
+        <button onClick={() => setTab("新闻·内容")} className={tab === "新闻·内容" ? "active" : ""}>
+          <Newspaper size={23} /><small>新闻·内容</small>
+        </button>
+      </nav>
     </div>
   );
 }
