@@ -741,3 +741,83 @@
   background: #fafafa;
   color: #ffadb7;
 }
+
+.ios18 .native-settings .settings-restart-section {
+  margin: 0 0 30px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--ios-card, #fff);
+}
+.ios18 .native-settings .settings-restart-row {
+  width: 100%;
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  color: #ff3b30;
+  text-align: left;
+}
+.ios18 .native-settings .settings-restart-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #ff453a;
+}
+.ios18 .native-settings .settings-restart-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ios18 .native-settings .settings-restart-copy strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.ios18 .native-settings .settings-restart-copy small {
+  color: #8e8e93;
+  font-size: 12px;
+}
+.ios18 .native-settings .settings-restart-confirm {
+  margin: -14px 0 28px;
+  padding: 18px;
+  border: 1px solid #ffb7b2;
+  border-radius: 18px;
+  background: #fff7f6;
+  color: #222;
+}
+.ios18 .native-settings .settings-restart-confirm > strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+.ios18 .native-settings .settings-restart-confirm p {
+  margin: 0 0 15px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.ios18 .native-settings .settings-restart-confirm > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.ios18 .native-settings .settings-restart-confirm button {
+  min-width: 72px;
+  min-height: 34px;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #e9e9eb;
+  color: #222;
+  font-size: 13px;
+}
+.ios18 .native-settings .settings-restart-confirm .settings-restart-confirm-action {
+  background: #ff3b30;
+  color: #fff;
+}
