@@ -1010,6 +1010,11 @@ function AppContent({
   const [detail, setDetail] = useState<Item | null>(
     () => items.find((item) => item.id === initialItemId) ?? null,
   );
+  useEffect(() => {
+    if (!initialItemId) return;
+    const target = items.find((item) => item.id === initialItemId);
+    if (target) setDetail(target);
+  }, [initialItemId, app.id, items]);
   const [thread, setThread] = useState("");
   const [tab, setTab] = useState(app.tabs[0]);
   const [q, setQ] = useState("");
