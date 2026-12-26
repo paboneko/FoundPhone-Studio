@@ -1013,7 +1013,11 @@ function AppContent({
   useEffect(() => {
     if (!initialItemId || detail?.id === initialItemId) return;
     const target = items.find((item) => item.id === initialItemId);
-    if (target) setDetail(target);
+    if (target) {
+      setDetail(target);
+      setNaverComment("");
+      setNaverCommentError(false);
+    }
   }, [initialItemId, app.id, items, detail?.id]);
   const [thread, setThread] = useState("");
   const [tab, setTab] = useState(app.tabs[0]);
@@ -1120,7 +1124,7 @@ function AppContent({
                   <textarea aria-label="发表评论" placeholder="写下你的回复…" value={naverComment} onChange={(e) => { setNaverComment(e.target.value); setNaverCommentError(false); }} />
                   <button type="submit" disabled={!naverComment.trim()}>发送</button>
                 </form>
-                {naverCommentError && <p className="naver-comment-error" role="status">评论失败，原帖被删除</p>}
+                {detail.id === "naver-hot-20260822" && naverCommentError && <p className="naver-comment-error" role="status">评论失败，原帖被删除</p>}
               </section>
               
             </div>
