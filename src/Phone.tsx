@@ -350,7 +350,7 @@ function PhoneRuntime({
     noticesSeen.current = count;
   }, [s.notifications.length, locked, work.phone.notifications]);
   useEffect(() => {
-    if (creator || external || !ready || s.variables.kktLeeNoticeQueuedV2 === true) return;
+    if (creator || external || !ready) return;
     const current = runtimeRef.current;
     const kakaoUi = s.ui?.kakao ?? {};
     const sentMessages = kakaoUi.mymyKktSentV4;
@@ -359,16 +359,24 @@ function PhoneRuntime({
       (Array.isArray(sentMessages) && sentMessages.length > 0) ||
       (typeof replyFlow === "string" && replyFlow !== "idle");
     const notice = "KakaoTalk：李灿：然竣，我给你发的那个帖子你看了吗？";
-    if (
-      alreadyStartedChat ||
-      current.notifications.includes(notice)
-    ) {
-      update({
-        ...current,
-        variables: { ...current.variables, kktLeeNoticeQueuedV2: true },
-      });
+    if (alreadyStartedChat) {
+      const notifications = current.notifications.filter((item) => item !== notice);
+      if (
+        s.variables.kktLeeNoticeQueuedV2 !== true ||
+        notifications.length !== current.notifications.length
+      ) {
+        update({
+          ...current,
+          variables: { ...current.variables, kktLeeNoticeQueuedV2: true },
+          notifications,
+        });
+      }
       return;
     }
+    if (
+      s.variables.kktLeeNoticeQueuedV2 === true ||
+      current.notifications.includes(notice)
+    ) return;
     const notifications = [...current.notifications, notice];
     noticesSeen.current = Math.max(0, notifications.length - 1);
     update({
