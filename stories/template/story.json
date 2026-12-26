@@ -249,15 +249,6 @@
           }
         },
         {
-          "id": "chat-leechan-20260903-1",
-          "title": "李灿",
-          "body": "我看了",
-          "time": "2026-09-03 09:43",
-          "senderId": "owner",
-          "sender": "yawnzzn",
-          "outgoing": true
-        },
-        {
           "id": "chat-leechan-20260903-2",
           "title": "李灿",
           "body": "这和你很久之前给我讲的你办的那个案子不是一模一样吗？",
@@ -265,29 +256,11 @@
           "senderId": "leechan"
         },
         {
-          "id": "chat-leechan-20260903-3",
-          "title": "李灿",
-          "body": "对啊 所以我没来得及回复你就赶快汇报给上面了 那个帖子太火爆了 会造成不好的影响。",
-          "time": "2026-09-03 09:44",
-          "senderId": "owner",
-          "sender": "yawnzzn",
-          "outgoing": true
-        },
-        {
           "id": "chat-leechan-20260903-4",
           "title": "李灿",
           "body": "啊 怪不得 我今天点进去论坛找不到了 一看才发现发现被删除了",
           "time": "2026-09-03 09:44",
           "senderId": "leechan"
-        },
-        {
-          "id": "chat-leechan-20260903-5",
-          "title": "李灿",
-          "body": "？我们这边没有删除啊？我去看看怎么回事......",
-          "time": "2026-09-03 09:45",
-          "senderId": "owner",
-          "sender": "yawnzzn",
-          "outgoing": true
         }
       ]
     },
