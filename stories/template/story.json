@@ -323,7 +323,8 @@
         "meta": {
           "story": "true",
           "location": "Seoul"
-        }
+        },
+        "media": "https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/yawnzzn.jpg"
       },
       {
         "id": "ig-post-3",
@@ -383,14 +384,15 @@
       {
         "id": "ig-story-2",
         "title": "story",
-        "body": "如果上天给我一次机会 我一定会掐死打算学医的那个自己",
+        "body": "如果上天给我一次机会 我一定会掐死打算学医的那个自己 🤮",
         "time": "2026-09-10 09:22",
         "sender": "kaikamal_",
         "folder": "Story",
         "meta": {
           "story": "true",
           "location": "Seoul"
-        }
+        },
+        "media": "https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/kaikamal.jpg"
       }
     ],
     "twitter": [
