@@ -68,10 +68,10 @@ export function MymyKakao(p: SkinProps) {
     [draft, setDraft] = useState(""),
     [query, setQuery] = useState(""),
     [menu, setMenu] = useState(false);
-  const [autoStarted, setAutoStarted] = useSkinState<boolean>(
+  const [leeFlow, setLeeFlow] = useSkinState<string>(
     p,
-    "mymyKktLeeAutoStartedV2",
-    false,
+    "mymyKktLeeReplyFlowV3",
+    "idle",
   );
   const list = grouped(p.items),
     messages = [
@@ -109,29 +109,17 @@ export function MymyKakao(p: SkinProps) {
   }, [p.thread, messages.length]);
   useEffect(() => {
     if (
-      p.thread !== "李灿" ||
-      autoStarted ||
-      !messages.some((m) => m.id === "chat-leechan-20260903-0")
-    ) return;
-    setAutoStarted(true);
-    const sequence: Array<[string, string, string, string]> = [
-      ["我看了", p.owner || "yawnzzn", "out", "09:43"],
-      ["这和你很久之前给我讲的你办的那个案子不是一模一样吗？", "李灿", "in", "09:44"],
-      ["对啊 所以我没来得及回复你就赶快汇报给上面了 那个帖子太火爆了 会造成不好的影响。", p.owner || "yawnzzn", "out", "09:45"],
-      ["啊 怪不得 我今天点进去论坛找不到了 一看才发现发现被删除了", "李灿", "in", "09:47"],
-      ["？我们这边没有删除啊？我去看看怎么回事......", p.owner || "yawnzzn", "out", "09:48"],
-      ["现在已经都没法评论了 你去看看吧", "李灿", "in", "09:51"],
-    ];
-    const delays = [2200, 7200, 13900, 21100, 28600, 36500];
-    sequence.forEach(([body, sender, direction, clock], index) => {
-      window.setTimeout(() => {
-        setSent((previous) => [
-          ...previous,
-          JSON.stringify(["李灿", body, "2026-09-03 " + clock, sender, direction]),
-        ]);
-      }, delays[index]);
-    });
-  }, [p.thread, autoStarted, messages.some((m) => m.id === "chat-leechan-20260903-0")]);
+      p.thread === "李灿" &&
+      leeFlow === "idle" &&
+      messages.some((m) => m.id === "chat-leechan-20260903-0")
+    ) {
+      const timer = window.setTimeout(() => {
+        setDraft("我看了");
+        setLeeFlow("reply-1");
+      }, 1000);
+      return () => window.clearTimeout(timer);
+    }
+  }, [p.thread, leeFlow, messages.some((m) => m.id === "chat-leechan-20260903-0")]);
   return (
     <div className="mymy-ui mymy-kakao" data-mymy="kakao">
       {p.thread ? (
@@ -204,19 +192,49 @@ export function MymyKakao(p: SkinProps) {
             {!messages.length && <Blank />}
           </div>
           <form
-            className="kzinp"
+            className={"kzinp" + (p.thread === "李灿" && leeFlow.startsWith("reply-") ? " kzinp-suggested" : "")}
             onSubmit={(e) => {
               e.preventDefault();
               if (draft.trim()) {
-                setSent([
-                  ...sent,
-                  JSON.stringify([
-                    p.thread,
-                    draft.trim(),
-                    p.virtualTime || "09:41",
-                  ]),
-                ]);
-                setDraft("");
+                const body = draft.trim();
+                const addMessage = (text: string, sender: string, direction: string, clock: string) => {
+                  setSent((previous) => [
+                    ...previous,
+                    JSON.stringify(["李灿", text, "2026-09-03 " + clock, sender, direction]),
+                  ]);
+                };
+                if (p.thread === "李灿" && leeFlow.startsWith("reply-")) {
+                  const step = Number(leeFlow.slice(-1));
+                  const playerClock = ["09:43", "09:45", "09:48"][step - 1];
+                  const leeReplies = [
+                    "这和你很久之前给我讲的你办的那个案子不是一模一样吗？",
+                    "啊 怪不得 我今天点进去论坛找不到了 一看才发现发现被删除了",
+                    "现在已经都没法评论了 你去看看吧",
+                  ];
+                  const leeClocks = ["09:44", "09:47", "09:51"];
+                  const nextDrafts = [
+                    "对啊 所以我没来得及回复你就赶快汇报给上面了 那个帖子太火爆了 会造成不好的影响。",
+                    "？我们这边没有删除啊？我去看看怎么回事......",
+                  ];
+                  addMessage(body, p.owner || "yawnzzn", "out", playerClock);
+                  setDraft("");
+                  setLeeFlow("waiting-" + step);
+                  window.setTimeout(() => {
+                    addMessage(leeReplies[step - 1], "李灿", "in", leeClocks[step - 1]);
+                    if (nextDrafts[step - 1]) {
+                      setDraft(nextDrafts[step - 1]);
+                      setLeeFlow("reply-" + (step + 1));
+                    } else {
+                      setLeeFlow("done");
+                    }
+                  }, 1000);
+                } else {
+                  setSent([
+                    ...sent,
+                    JSON.stringify([p.thread, body, p.virtualTime || "09:41"]),
+                  ]);
+                  setDraft("");
+                }
               }
             }}
           >
@@ -229,7 +247,7 @@ export function MymyKakao(p: SkinProps) {
             </button>
             <input
               aria-label="KKT消息"
-              placeholder="输入消息"
+              placeholder={p.thread === "李灿" && leeFlow.startsWith("reply-") ? "点击发送继续对话" : "输入消息"}
               value={draft}
               maxLength={2000}
               onChange={(e) => setDraft(e.target.value)}
