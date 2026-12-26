@@ -142,42 +142,41 @@ export function PhoneSkin(p: Props) {
 }
 export function ContactsSkin(p: Props) {
   const { q, setQ, items } = useContent(p, "所有联系人");
+  const groups = groupItems(items, "所有联系人");
+  const alphabet = ["1","3","5","7","9","11","13","16","18","20","22","24","B","D","F","H","J","L","O","Q","S","U","W","Y","Z","#"];
   return (
     <div className="catalog-skin native-contacts">
-      <Header p={p} />
-      <div className="catalog-scroll">
-        <h1>通讯录</h1>
-        <SearchBox value={q} set={setQ} />
-        <button
-          className="contact-self"
-          onClick={() => {
-            if (items[0]) p.onItem(items[0]);
-            else if (p.creator) p.onAdd();
-          }}
-        >
+      <header className="contacts-toolbar">
+        <button aria-label="返回" onClick={p.onBack}><ChevronLeft size={25} /></button>
+        <strong>聯絡人</strong>
+        <span />
+      </header>
+      <div className="contacts-scroll">
+        <button className="contact-self" onClick={() => { if (items[0]) p.onItem(items[0]); else if (p.creator) p.onAdd(); }}>
           <Avatar name={p.owner ?? "我"} />
-          <span>
-            <strong>{p.owner ?? "我的名片"}</strong>
-            <small>我的名片</small>
-          </span>
+          <span><strong>{p.owner ?? "我的名片"}</strong><small>我的名片</small></span>
         </button>
-        {groupItems(items, "所有联系人").map((g) => (
-          <section key={g}>
-            <h4 className="native-section">{g}</h4>
-            {items
-              .filter((i) => (i.folder || "所有联系人") === g)
+        {groups.map((g) => (
+          <section className="contacts-group" key={g}>
+            <h4>{g}</h4>
+            {items.filter((i) => (i.folder || "所有联系人") === g)
               .sort((a, b) => a.title.localeCompare(b.title, "zh-CN"))
               .map((i) => (
-                <Row
-                  key={i.id}
-                  item={i}
-                  onItem={p.onItem}
-                  leading={<Avatar name={i.title} />}
-                />
+                <button className="contacts-entry" key={i.id} onClick={() => p.onItem(i)}>
+                  <Avatar name={i.title} />
+                  <strong>{i.title}</strong>
+                </button>
               ))}
           </section>
         ))}
-        <Empty items={items} />
+        <Empty items={items} label="暂无联系人" />
+      </div>
+      <nav className="contacts-index" aria-label="联系人索引">
+        {alphabet.map((letter) => <span key={letter}>{letter}<i /></span>)}
+      </nav>
+      <div className="contacts-bottom">
+        <label className="contacts-search"><Search size={22} /><input aria-label="搜索联系人" placeholder="搜索" value={q} onChange={(e) => setQ(e.target.value)} /><span>🎙</span></label>
+        <button className="contacts-add" aria-label="新增联系人" onClick={p.onAdd}><Plus size={30} /></button>
       </div>
     </div>
   );
