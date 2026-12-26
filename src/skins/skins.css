@@ -4486,6 +4486,14 @@
 .naver-post-body p { margin: 0 0 12px; }
 .naver-read-body {
   display: inline-block;
+  color: #222;
+  font-size: 18px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.naver-read-body {
+  display: inline-block;
   color: #16865c;
   font-size: 18px;
   font-weight: 700;
