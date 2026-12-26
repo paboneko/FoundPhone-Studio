@@ -147,6 +147,7 @@ function PhoneRuntime({
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
   const noticesSeen = useRef(0);
+  const restoredSession = useRef(false);
   const [contextApp, setContextApp] = useState("");
   const [deviceScale, setDeviceScale] = useState(0.84);
   const shell = useRef<HTMLDivElement>(null);
@@ -225,9 +226,16 @@ function PhoneRuntime({
         if (!active) return;
         if (saved) {
           // Keep the player's story progress across published app revisions.
-          const restored = { ...saved.state, revision: work.updatedAt };
+          const notice = "KakaoTalk：李灿：然竣，我给你发的那个帖子你看了吗？";
+          const restored = {
+            ...saved.state,
+            revision: work.updatedAt,
+            variables: { ...saved.state.variables, kktLeeNoticeQueuedV2: true },
+            notifications: saved.state.notifications.filter((item) => item !== notice),
+          };
+          restoredSession.current = true;
           setOwn(restored);
-          // Existing notifications belong to the restored session; don't replay them on reopen.
+          // Reopening a saved story must never replay the opening KakaoTalk alert.
           noticesSeen.current = restored.notifications.length;
         } else {
           const fresh = dispatch(work, initialRuntime(work), "start");
@@ -276,6 +284,7 @@ function PhoneRuntime({
   const restartStory = () => {
     if (creator || external) return;
     const fresh = dispatch(work, initialRuntime(work), "start");
+    restoredSession.current = false;
     noticesSeen.current = 0;
     appSnapshots.current.clear();
     update(fresh);
@@ -361,7 +370,7 @@ function PhoneRuntime({
     noticesSeen.current = count;
   }, [s.notifications.length, locked, work.phone.notifications]);
   useEffect(() => {
-    if (creator || external || !ready) return;
+    if (creator || external || !ready || restoredSession.current) return;
     const current = runtimeRef.current;
     const kakaoUi = s.ui?.kakao ?? {};
     const sentMessages = kakaoUi.mymyKktSentV4;
