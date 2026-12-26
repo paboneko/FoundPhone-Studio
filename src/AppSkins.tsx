@@ -47,7 +47,7 @@ export type SkinProps = {
   onBack: () => void;
   thread: string;
   onThread: (s: string) => void;
-  onOpenApp?: (id: string) => void;
+  onOpenApp?: (id: string, itemId?: string) => void;
 };
 function Avatar({
   name: _name,
