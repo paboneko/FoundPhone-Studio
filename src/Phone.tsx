@@ -297,15 +297,28 @@ function PhoneRuntime({
   const displayTime = creator ? work.phone.time : s.time || work.phone.time;
   const plugin = getApp(app);
   useEffect(() => {
+    if (locked) return;
     const count = s.notifications.length;
-    if (!locked && work.phone.notifications && count > noticesSeen.current) {
+    if (work.phone.notifications && count > noticesSeen.current) {
       setBanner(s.notifications.at(-1) || "");
-      const timer = setTimeout(() => setBanner(""), 4500);
+      const timer = setTimeout(() => setBanner(""), 6500);
       noticesSeen.current = count;
       return () => clearTimeout(timer);
     }
     noticesSeen.current = count;
   }, [s.notifications.length, locked, work.phone.notifications]);
+  useEffect(() => {
+    if (creator || external || !ready || s.variables.kktLeeNoticeQueued === true) return;
+    const current = runtimeRef.current;
+    update({
+      ...current,
+      variables: { ...current.variables, kktLeeNoticeQueued: true },
+      notifications: [
+        ...current.notifications,
+        "KakaoTalk：李灿：然竣，我给你发的那个帖子你看了吗？",
+      ],
+    });
+  }, [creator, external, ready, s.variables.kktLeeNoticeQueued]);
   const dismissNotice = (index: number) =>
     update({
       ...runtimeRef.current,
