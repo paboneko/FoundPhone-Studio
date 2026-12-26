@@ -357,6 +357,22 @@
     ],
     "naver": [
       {
+        "id": "naver-breaking-20260903",
+        "title": "知名作家被发现在家中遇害",
+        "body": "警方已介入调查。案件详情仍在进一步核实，相关消息持续更新。",
+        "time": "2026-09-03 09:52",
+        "sender": "NAVER新闻",
+        "folder": "新闻",
+        "favorite": false,
+        "kind": "post",
+        "comments": [],
+        "meta": {
+          "source": "NAVER新闻",
+          "category": "社会",
+          "breaking": "true"
+        }
+      },
+      {
         "id": "naver-hot-20260822",
         "title": "那是人类还是动物？",
         "body": "点击查看正文",
