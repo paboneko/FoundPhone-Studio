@@ -339,6 +339,73 @@
   padding-top: 10px;
   padding-bottom: 10px;
 }
+
+/* Contacts layout inspired by the supplied iPhone address-book reference */
+.native-contacts { position: relative; background: #fff; color: #111; }
+.contacts-toolbar {
+  height: 72px;
+  flex: 0 0 72px;
+  display: grid;
+  grid-template-columns: 58px 1fr 58px;
+  align-items: center;
+  padding: 0 12px;
+  background: #fff;
+  border: 0;
+}
+.contacts-toolbar > button {
+  width: 46px; height: 46px; border: 1px solid #e5e5e5; border-radius: 50%;
+  display: grid; place-items: center; color: #111;
+}
+.contacts-toolbar > strong { text-align: center; font-size: 20px; font-weight: 750; }
+.contacts-scroll { flex: 1; min-height: 0; overflow: auto; padding: 8px 30px 105px 18px; scrollbar-width: none; }
+.contacts-scroll::-webkit-scrollbar { display: none; }
+.native-contacts .contact-self {
+  min-height: 105px; padding: 12px 0 20px; gap: 14px; border: 0;
+}
+.native-contacts .contact-self .catalog-avatar {
+  width: 56px; height: 56px; min-width: 56px; max-width: 56px; flex-basis: 56px;
+  border-radius: 50%; background: linear-gradient(145deg,#b8cbe5,#788bb9);
+  font-size: 22px;
+}
+.native-contacts .contact-self strong { font-size: 16px; font-weight: 750; }
+.native-contacts .contact-self small { font-size: 13px; color: #999; margin-top: 3px; }
+.contacts-group { margin-top: 8px; }
+.contacts-group > h4 {
+  margin: 0; padding: 7px 0 10px; border-bottom: 1px solid #dedede;
+  color: #888; font-size: 13px; font-weight: 500;
+}
+.native-contacts .contacts-entry {
+  width: 100%; min-height: 80px; display: flex; align-items: center; gap: 13px;
+  padding: 10px 0; border-bottom: 1px solid #dedede; text-align: left;
+}
+.native-contacts .contacts-entry .catalog-avatar {
+  width: 48px; height: 48px; min-width: 48px; border-radius: 50%;
+  background: linear-gradient(145deg,#b8cbe5,#788bb9); font-size: 22px;
+}
+.native-contacts .contacts-entry strong { font-size: 16px; font-weight: 650; }
+.contacts-index {
+  position: absolute; right: 4px; top: 16%; bottom: 13%; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  color: #3289c9; font-size: 10px; line-height: 1; pointer-events: none;
+}
+.contacts-index span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.contacts-index i { width: 5px; height: 5px; border-radius: 50%; background: #3289c9; }
+.contacts-bottom {
+  position: absolute; left: 14px; right: 14px; bottom: 15px; z-index: 3;
+  display: flex; align-items: center; gap: 12px;
+}
+.contacts-search {
+  height: 48px; flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+  padding: 0 13px; border: 1px solid #e5e5e5; border-radius: 28px;
+  background: #ffffffed; box-shadow: 0 1px 5px #0000000a; color: #111;
+}
+.contacts-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; }
+.contacts-search > span { font-size: 17px; }
+.contacts-add {
+  width: 54px; height: 54px; flex: 0 0 54px; display: grid; place-items: center;
+  border: 1px solid #e5e5e5; border-radius: 50%; background: #fff; color: #111;
+}
+
 .photo-mosaic {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
