@@ -233,6 +233,7 @@ export function useDeviceLayout(authored: Work, creator = false) {
     layout,
     error,
     change,
+    reset: () => setStored(defaultLayout(base)),
     importLayout: (raw: unknown) => setStored(validateLayout(raw, base)),
   };
 }
