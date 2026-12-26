@@ -329,6 +329,31 @@ function PhoneRuntime({
     noticesSeen.current = count;
   }, [s.notifications.length, locked, work.phone.notifications]);
   useEffect(() => {
+    if (
+      creator ||
+      external ||
+      !ready ||
+      s.ui?.naver?.breakingNewsTriggered !== true ||
+      s.variables.naverBreakingNoticeQueued === true
+    ) return;
+    const current = runtimeRef.current;
+    const notice = "NAVER：知名作家被发现在家中遇害";
+    update({
+      ...current,
+      variables: { ...current.variables, naverBreakingNoticeQueued: true },
+      notifications: [...current.notifications, notice],
+    });
+    if (!locked && work.phone.notifications) setBanner(notice);
+  }, [
+    creator,
+    external,
+    ready,
+    s.ui?.naver?.breakingNewsTriggered,
+    s.variables.naverBreakingNoticeQueued,
+    locked,
+    work.phone.notifications,
+  ]);
+  useEffect(() => {
     if (creator || external || !ready || s.variables.kktLeeNoticeQueuedV2 === true) return;
     const notice = "KakaoTalk：李灿：然竣，我给你发的那个帖子你看了吗？";
     const current = runtimeRef.current;
@@ -599,7 +624,7 @@ function PhoneRuntime({
                       onOpen={() => {
                         setPanel("");
                         if (locked) beginUnlock();
-                        open("kakao");
+                        else open(notificationContent(s.notifications.at(-1) || "", work.apps).appId);
                       }}
                       onDismiss={dismissNotice}
                     />
@@ -722,8 +747,9 @@ function PhoneRuntime({
             <button
               className="device-banner"
               onClick={() => {
+                const target = notificationContent(banner, work.apps).appId;
                 setBanner("");
-                open("kakao");
+                open(target);
               }}
             >
               <AppIcon
