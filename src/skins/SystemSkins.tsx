@@ -30,9 +30,7 @@ import {
   ChevronDown,
   Newspaper,
   ShoppingBag,
-  PlayCircle,
   AlertTriangle,
-  Compass,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { download } from "../io";
@@ -977,7 +975,7 @@ export function NaverSkin(p: Props) {
           <button className="naver-breaking-headline" onClick={() => open(featured)}>
             <span>
               <strong>{featured.title}</strong>
-              <small>新闻速报 ›　社会新闻 ›</small>
+              <small>新闻速报 › 社会新闻 ›</small>
             </span>
             <span className="naver-breaking-icon"><AlertTriangle size={19} /><span>●</span></span>
           </button>
