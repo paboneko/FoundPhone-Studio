@@ -308,17 +308,21 @@ function PhoneRuntime({
     noticesSeen.current = count;
   }, [s.notifications.length, locked, work.phone.notifications]);
   useEffect(() => {
-    if (creator || external || !ready || s.variables.kktLeeNoticeQueued === true) return;
+    if (creator || external || !ready || s.variables.kktLeeNoticeQueuedV2 === true) return;
+    const notice = "KakaoTalk：李灿：然竣，我给你发的那个帖子你看了吗？";
     const current = runtimeRef.current;
+    const notifications = [
+      ...current.notifications.filter((item) => item !== notice),
+      notice,
+    ];
+    noticesSeen.current = Math.min(noticesSeen.current, notifications.length - 1);
     update({
       ...current,
-      variables: { ...current.variables, kktLeeNoticeQueued: true },
-      notifications: [
-        ...current.notifications,
-        "KakaoTalk：李灿：然竣，我给你发的那个帖子你看了吗？",
-      ],
+      variables: { ...current.variables, kktLeeNoticeQueuedV2: true },
+      notifications,
     });
-  }, [creator, external, ready, s.variables.kktLeeNoticeQueued]);
+    if (!locked && work.phone.notifications) setBanner(notice);
+  }, [creator, external, ready, s.variables.kktLeeNoticeQueuedV2, locked, work.phone.notifications]);
   const dismissNotice = (index: number) =>
     update({
       ...runtimeRef.current,
@@ -573,8 +577,7 @@ function PhoneRuntime({
                       onOpen={() => {
                         setPanel("");
                         if (locked) beginUnlock();
-                        else if (installedApps.some((a) => a.id === "messages"))
-                          open("messages");
+                        open("kakao");
                       }}
                       onDismiss={dismissNotice}
                     />
@@ -698,7 +701,7 @@ function PhoneRuntime({
               className="device-banner"
               onClick={() => {
                 setBanner("");
-                setPanel("notification");
+                open("kakao");
               }}
             >
               <AppIcon
