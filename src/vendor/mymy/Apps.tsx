@@ -67,6 +67,11 @@ export function MymyKakao(p: SkinProps) {
     [draft, setDraft] = useState(""),
     [query, setQuery] = useState(""),
     [menu, setMenu] = useState(false);
+  const [autoStarted, setAutoStarted] = useSkinState<boolean>(
+    p,
+    "mymyKktLeeAutoStartedV2",
+    false,
+  );
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread),
@@ -108,24 +113,22 @@ export function MymyKakao(p: SkinProps) {
       !messages.some((m) => m.id === "chat-leechan-20260903-0")
     ) return;
     setAutoStarted(true);
-    const sequence: Array<[string, string, string]> = [
-      ["我看了", p.owner || "yawnzzn", "out"],
-      ["这和你很久之前给我讲的你办的那个案子不是一模一样吗？", "李灿", "in"],
-      ["对啊 所以我没来得及回复你就赶快汇报给上面了 那个帖子太火爆了 会造成不好的影响。", p.owner || "yawnzzn", "out"],
-      ["啊 怪不得 我今天点进去论坛找不到了 一看才发现发现被删除了", "李灿", "in"],
-      ["？我们这边没有删除啊？我去看看怎么回事......", p.owner || "yawnzzn", "out"],
+    const sequence: Array<[string, string, string, string]> = [
+      ["我看了", p.owner || "yawnzzn", "out", "09:43"],
+      ["这和你很久之前给我讲的你办的那个案子不是一模一样吗？", "李灿", "in", "09:44"],
+      ["对啊 所以我没来得及回复你就赶快汇报给上面了 那个帖子太火爆了 会造成不好的影响。", p.owner || "yawnzzn", "out", "09:45"],
+      ["啊 怪不得 我今天点进去论坛找不到了 一看才发现发现被删除了", "李灿", "in", "09:47"],
+      ["？我们这边没有删除啊？我去看看怎么回事......", p.owner || "yawnzzn", "out", "09:48"],
     ];
-    const timers = sequence.map(([body, sender, direction], index) =>
+    const delays = [1800, 6200, 11200, 17200, 23500];
+    sequence.forEach(([body, sender, direction, clock], index) => {
       window.setTimeout(() => {
-        const minute = 43 + Math.floor((index + 1) / 2);
-        const time = "2026-09-03 09:" + String(minute).padStart(2, "0");
         setSent((previous) => [
           ...previous,
-          JSON.stringify(["李灿", body, time, sender, direction]),
+          JSON.stringify(["李灿", body, "2026-09-03 " + clock, sender, direction]),
         ]);
-      }, 850 + index * 1150),
-    );
-    return () => timers.forEach(window.clearTimeout);
+      }, delays[index]);
+    });
   }, [p.thread, autoStarted, messages.some((m) => m.id === "chat-leechan-20260903-0")]);
   return (
     <div className="mymy-ui mymy-kakao" data-mymy="kakao">
