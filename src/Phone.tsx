@@ -200,6 +200,21 @@ function PhoneRuntime({
     setOwn(next);
     onRuntime?.(next);
   };
+  const pushNotification = (message: string) => {
+    const current = runtimeRef.current;
+    if (current.variables.naverBreakingNoticeQueued === true) return;
+    const next: Runtime = {
+      ...current,
+      variables: { ...current.variables, naverBreakingNoticeQueued: true },
+      notifications: [...current.notifications, message],
+    };
+    noticesSeen.current = next.notifications.length;
+    update(next);
+    if (!locked && work.phone.notifications) {
+      setBanner(message);
+      window.setTimeout(() => setBanner((active) => active === message ? "" : active), 6500);
+    }
+  };
   useEffect(() => {
     let active = true;
     if (creator || external) return;
@@ -329,46 +344,45 @@ function PhoneRuntime({
     noticesSeen.current = count;
   }, [s.notifications.length, locked, work.phone.notifications]);
   useEffect(() => {
-    if (
-      creator ||
-      external ||
-      !ready ||
-      s.ui?.naver?.breakingNewsTriggered !== true ||
-      s.variables.naverBreakingNoticeQueued === true
-    ) return;
-    const current = runtimeRef.current;
-    const notice = "NAVER：知名作家被发现在家中遇害";
-    update({
-      ...current,
-      variables: { ...current.variables, naverBreakingNoticeQueued: true },
-      notifications: [...current.notifications, notice],
-    });
-    if (!locked && work.phone.notifications) setBanner(notice);
-  }, [
-    creator,
-    external,
-    ready,
-    s.ui?.naver?.breakingNewsTriggered,
-    s.variables.naverBreakingNoticeQueued,
-    locked,
-    work.phone.notifications,
-  ]);
-  useEffect(() => {
     if (creator || external || !ready || s.variables.kktLeeNoticeQueuedV2 === true) return;
-    const notice = "KakaoTalk：李灿：然竣，我给你发的那个帖子你看了吗？";
     const current = runtimeRef.current;
-    const notifications = [
-      ...current.notifications.filter((item) => item !== notice),
-      notice,
-    ];
-    noticesSeen.current = Math.min(noticesSeen.current, notifications.length - 1);
+    const kakaoUi = s.ui?.kakao ?? {};
+    const sentMessages = kakaoUi.mymyKktSentV4;
+    const replyFlow = kakaoUi.mymyKktLeeReplyFlowV4;
+    const alreadyStartedChat =
+      (Array.isArray(sentMessages) && sentMessages.length > 0) ||
+      (typeof replyFlow === "string" && replyFlow !== "idle");
+    const notice = "KakaoTalk：李灿：然竣，我给你发的那个帖子你看了吗？";
+    if (
+      alreadyStartedChat ||
+      current.notifications.includes(notice)
+    ) {
+      update({
+        ...current,
+        variables: { ...current.variables, kktLeeNoticeQueuedV2: true },
+      });
+      return;
+    }
+    const notifications = [...current.notifications, notice];
+    noticesSeen.current = Math.max(0, notifications.length - 1);
     update({
       ...current,
       variables: { ...current.variables, kktLeeNoticeQueuedV2: true },
       notifications,
     });
-    if (!locked && work.phone.notifications) setBanner(notice);
-  }, [creator, external, ready, s.variables.kktLeeNoticeQueuedV2, locked, work.phone.notifications]);
+    if (!locked && work.phone.notifications) {
+      setBanner(notice);
+      window.setTimeout(() => setBanner((active) => active === notice ? "" : active), 6500);
+    }
+  }, [
+    creator,
+    external,
+    ready,
+    s.variables.kktLeeNoticeQueuedV2,
+    s.ui?.kakao,
+    locked,
+    work.phone.notifications,
+  ]);
   const dismissNotice = (index: number) =>
     update({
       ...runtimeRef.current,
@@ -523,6 +537,7 @@ function PhoneRuntime({
                   onOpenApp={(id) => { setApp(id); setLaunchOrigin(screenOrigin); }}
                   onSettings={onSettings}
                   onRestart={restartStory}
+                  onNotify={pushNotification}
                   onUi={(key, value) => {
                     const current = runtimeRef.current;
                     update(
@@ -934,6 +949,7 @@ function AppContent({
   onSettings,
   onRestart,
   onUi,
+  onNotify,
   work,
 }: {
   app: AppPlugin;
@@ -949,6 +965,7 @@ function AppContent({
   onSettings?: () => void;
   onRestart?: () => void;
   onUi?: (key: string, value: UiValue) => void;
+  onNotify: (message: string) => void;
   work: Work;
 }) {
   const [detail, setDetail] = useState<Item | null>(null);
@@ -1047,7 +1064,7 @@ function AppContent({
                   e.preventDefault();
                   if (naverComment.trim()) {
                     setNaverCommentError(true);
-                    onUi?.("breakingNewsTriggered", true);
+                    onNotify("NAVER：知名作家被发现在家中遇害");
                   }
                 }}>
                   <textarea aria-label="发表评论" placeholder="写下你的回复…" value={naverComment} onChange={(e) => { setNaverComment(e.target.value); setNaverCommentError(false); }} />
