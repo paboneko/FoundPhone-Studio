@@ -18,6 +18,7 @@ import {
   Link,
   Globe,
   Mic,
+  RotateCcw,
 } from "lucide-react";
 import type { Work, Item } from "../schema";
 import { IOSToggle } from "../vendor/konsta/Toggle";
@@ -51,15 +52,18 @@ export function NativeSettings({
   creator,
   onItem,
   onSettings,
+  onRestart,
 }: {
   work: Work;
   items: Item[];
   creator: boolean;
   onItem: (i: Item) => void;
   onSettings?: () => void;
+  onRestart?: () => void;
 }) {
   const nav = useNavigation(),
     [query, setQuery] = useState(""),
+    [restartConfirm, setRestartConfirm] = useState(false),
     [airplane, setAirplane] = useState(false),
     [wifi, setWifi] = useState(true),
     [bluetooth, setBluetooth] = useState(true),
@@ -270,6 +274,39 @@ export function NativeSettings({
                   ))}
               </div>
             ))}
+            {!creator && onRestart && !query && (
+              <div className="settings-restart-section">
+                <button
+                  className="settings-restart-row"
+                  onClick={() => setRestartConfirm(true)}
+                >
+                  <span className="settings-restart-icon"><RotateCcw size={19} /></span>
+                  <span className="settings-restart-copy">
+                    <strong>重新开始</strong>
+                    <small>清空当前剧情进度</small>
+                  </span>
+                  <ChevronRight size={17} />
+                </button>
+              </div>
+            )}
+            {restartConfirm && (
+              <div className="settings-restart-confirm" role="alertdialog" aria-modal="true" aria-labelledby="restart-title">
+                <strong id="restart-title">确定重新开始吗？</strong>
+                <p>这会清空当前聊天记录、通知和剧情操作进度，并回到李灿发来开场消息的状态。此操作无法撤销。</p>
+                <div>
+                  <button onClick={() => setRestartConfirm(false)}>取消</button>
+                  <button
+                    className="settings-restart-confirm-action"
+                    onClick={() => {
+                      setRestartConfirm(false);
+                      onRestart();
+                    }}
+                  >
+                    重新开始
+                  </button>
+                </div>
+              </div>
+            )}
           </>
         )}
         {items
