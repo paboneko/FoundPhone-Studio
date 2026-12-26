@@ -10,7 +10,7 @@ export function notificationContent(text: string, apps: Work["apps"]) {
   return {
     title: sender,
     body: separator > 0 ? text.slice(separator + 1) : text,
-    appId: app?.id ?? "messages",
+    appId: sender.toLowerCase() === "naver" ? "naver" : (app?.id ?? "messages"),
   };
 }
 export function SystemNotifications({
