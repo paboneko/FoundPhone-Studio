@@ -524,19 +524,6 @@
           "duration": "1季"
         },
         "media": "https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/%E6%97%A0%E6%95%8C%E7%A0%B4%E5%9D%8F%E7%8E%8B2.jpg"
-      },
-      {
-        "id": "nf-3",
-        "title": "海街日记",
-        "body": "关于家人、日常与海边小镇的电影。",
-        "time": "2026-09-07 20:12",
-        "sender": "Netflix",
-        "folder": "电影",
-        "meta": {
-          "year": "2015",
-          "genre": "剧情",
-          "duration": "2小时"
-        }
       }
     ],
     "youtube": [
@@ -565,18 +552,6 @@
           "duration": "08:12"
         },
         "media": "https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/download.png"
-      },
-      {
-        "id": "yt-3",
-        "title": "安静工作时听的歌单",
-        "body": "适合整理资料和阅读的背景音乐。",
-        "time": "2026-09-08 11:20",
-        "sender": "mood playlist",
-        "folder": "音乐",
-        "meta": {
-          "views": "540K",
-          "duration": "1:02:16"
-        }
       }
     ],
     "chatgpt": [
