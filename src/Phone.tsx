@@ -137,6 +137,7 @@ function PhoneRuntime({
   onRuntime?: (s: Runtime) => void;
 }) {
   const [app, setApp] = useState("");
+  const [launchItemId, setLaunchItemId] = useState("");
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
   const [pinOpen, setPinOpen] = useState(false);
@@ -222,15 +223,16 @@ function PhoneRuntime({
       .get(work.id)
       .then((saved) => {
         if (!active) return;
-        if (saved && saved.state.revision === work.updatedAt) {
-          setOwn(saved.state);
+        if (saved) {
+          // Keep the player's story progress across published app revisions.
+          const restored = { ...saved.state, revision: work.updatedAt };
+          setOwn(restored);
           // Existing notifications belong to the restored session; don't replay them on reopen.
-          noticesSeen.current = saved.state.notifications.length;
+          noticesSeen.current = restored.notifications.length;
         } else {
           const fresh = dispatch(work, initialRuntime(work), "start");
           setOwn(fresh);
           noticesSeen.current = fresh.notifications.length;
-          if (saved) setLoadError("作品已更新，已开始新的进度。");
         }
         setReady(true);
       })
@@ -311,8 +313,9 @@ function PhoneRuntime({
     for (const id of appSnapshots.current.keys())
       if (!recent.includes(id) && id !== app) appSnapshots.current.delete(id);
   };
-  const open = (id: string) => {
+  const open = (id: string, itemId = "") => {
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
+    setLaunchItemId(itemId);
     setApp(id);
     setKeyboard(false);
     setRecent((v) => [id, ...v.filter((a) => a !== id)].slice(0, 8));
@@ -320,6 +323,14 @@ function PhoneRuntime({
     setPanel("");
     onOpen?.(id);
     event("openApp", id);
+  };
+  const openNotification = (message: string) => {
+    const target = notificationContent(message, work.apps).appId;
+    const itemId = message.includes("知名作家被发现在家中遇害")
+      ? "naver-breaking-20260903"
+      : "";
+    setBanner("");
+    open(target, itemId);
   };
   const installedApps = work.apps.filter((a) => a.installed);
   const apps = installedApps.filter((a) => a.visible);
@@ -548,7 +559,12 @@ function PhoneRuntime({
                   onEdit={(item) => onEdit?.(app, item)}
                   onAdd={() => onAdd?.(app)}
                   onBack={() => setApp("")}
-                  onOpenApp={(id) => { setApp(id); setLaunchOrigin(screenOrigin); }}
+                  initialItemId={launchItemId}
+                  onOpenApp={(id, itemId) => {
+                    setLaunchItemId(itemId || "");
+                    setApp(id);
+                    setLaunchOrigin(screenOrigin);
+                  }}
                   onSettings={onSettings}
                   onRestart={restartStory}
                   onNotify={pushNotification}
@@ -653,7 +669,7 @@ function PhoneRuntime({
                       onOpen={() => {
                         setPanel("");
                         if (locked) beginUnlock();
-                        else open(notificationContent(s.notifications.at(-1) || "", work.apps).appId);
+                        else openNotification(s.notifications.at(-1) || "");
                       }}
                       onDismiss={dismissNotice}
                     />
@@ -776,9 +792,7 @@ function PhoneRuntime({
             <button
               className="device-banner"
               onClick={() => {
-                const target = notificationContent(banner, work.apps).appId;
-                setBanner("");
-                open(target);
+                openNotification(banner);
               }}
             >
               <AppIcon
@@ -960,6 +974,7 @@ function AppContent({
   onAdd,
   onBack,
   onOpenApp,
+  initialItemId,
   onSettings,
   onRestart,
   onUi,
@@ -975,14 +990,17 @@ function AppContent({
   onEdit: (item: Item) => void;
   onAdd: () => void;
   onBack: () => void;
-  onOpenApp: (id: string) => void;
+  onOpenApp: (id: string, itemId?: string) => void;
+  initialItemId?: string;
   onSettings?: () => void;
   onRestart?: () => void;
   onUi?: (key: string, value: UiValue) => void;
   onNotify: (message: string) => void;
   work: Work;
 }) {
-  const [detail, setDetail] = useState<Item | null>(null);
+  const [detail, setDetail] = useState<Item | null>(
+    () => items.find((item) => item.id === initialItemId) ?? null,
+  );
   const [thread, setThread] = useState("");
   const [tab, setTab] = useState(app.tabs[0]);
   const [q, setQ] = useState("");
@@ -994,6 +1012,10 @@ function AppContent({
   const [likes, setLikes] = useState<string[]>([]);
   const shown = items
     .filter((i) => creator || visible(i, state))
+    .filter((i) =>
+      i.id !== "naver-breaking-20260903" ||
+      state.variables.naverBreakingNoticeQueued === true,
+    )
     .filter((i) =>
       (i.title + i.body + i.sender).toLowerCase().includes(q.toLowerCase()),
     );
