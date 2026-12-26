@@ -256,46 +256,8 @@
         }
       }
     ],
-    "calendar": [
-      {
-        "id": "cal-daegu",
-        "title": "大邱行程",
-        "body": "下午去大邱北部，确认路线和时间。",
-        "time": "2026-09-10 13:30",
-        "sender": "日历",
-        "kind": "event",
-        "folder": "行程",
-        "meta": {
-          "location": "大邱北部"
-        }
-      }
-    ],
-    "notes": [
-      {
-        "id": "note-autumn",
-        "title": "首尔的秋天",
-        "body": "最近早晚开始有点凉了。\n出门带薄外套。\n路过便利店记得买水。",
-        "time": "2026-09-10 08:52",
-        "sender": "yawnzzn",
-        "folder": "日常"
-      },
-      {
-        "id": "note-daegu",
-        "title": "大邱行程",
-        "body": "· 确认大邱北部的位置\n· 记得带充电器\n· 出发前再看一次路线",
-        "time": "2026-09-10 09:02",
-        "sender": "yawnzzn",
-        "folder": "行程"
-      },
-      {
-        "id": "note-list",
-        "title": "随手记",
-        "body": "咖啡、洗衣液、纸巾。",
-        "time": "2026-09-09 20:18",
-        "sender": "yawnzzn",
-        "folder": "日常"
-      }
-    ],
+    "calendar": [],
+    "notes": [],
     "mail": [],
     "maps": [
       {
