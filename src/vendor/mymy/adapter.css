@@ -628,3 +628,23 @@
   width: 25px;
   height: 25px;
 }
+
+
+/* Highlight the prefilled story reply and lock the composer while Lee Chan responds. */
+.mymy-ui .kzinp-suggested {
+  animation: kkt-reply-pop 0.32s ease-out;
+  box-shadow: 0 -5px 18px rgba(70, 145, 220, 0.18);
+  border-top: 1px solid rgba(70, 145, 220, 0.24);
+}
+.mymy-ui .kzinp-suggested input {
+  background: #edf5ff;
+  border-radius: 18px;
+  padding-left: 12px;
+}
+.mymy-ui .kzinp-waiting input {
+  opacity: 0.65;
+}
+@keyframes kkt-reply-pop {
+  from { transform: translateY(12px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
