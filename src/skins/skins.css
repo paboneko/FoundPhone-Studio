@@ -4465,7 +4465,7 @@
 .naver-post-main > h2 {
   margin: 0 0 25px;
   color: #111;
-  font-size: 25px;
+  font-size: 27px;
   line-height: 1.35;
   font-weight: 800;
   overflow-wrap: anywhere;
@@ -4484,6 +4484,77 @@
   white-space: normal;
 }
 .naver-post-body p { margin: 0 0 12px; }
+.naver-read-body {
+  display: inline-block;
+  color: #16865c;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.native-contacts .catalog-scroll {
+  padding-bottom: 28px;
+}
+.native-contacts .catalog-scroll > h1 {
+  margin: 20px 16px 14px;
+  font-size: 27px;
+  font-weight: 750;
+}
+.native-contacts .catalog-search {
+  margin: 10px 14px 18px;
+  border-radius: 11px;
+}
+.native-contacts .contact-self {
+  min-height: 76px;
+  padding: 13px 16px;
+  gap: 14px;
+  border-bottom: 8px solid #f3f3f7;
+}
+.native-contacts .contact-self > span:not(.catalog-avatar) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+.native-contacts .contact-self strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+.native-contacts .native-section {
+  padding: 10px 16px 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.native-contacts .catalog-row {
+  min-height: 66px;
+  padding: 9px 16px;
+  gap: 13px;
+  border-bottom: 1px solid #ededf0;
+}
+.native-contacts .catalog-row > .catalog-avatar {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.native-contacts .catalog-row > span:not(.catalog-avatar) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.native-contacts .catalog-row strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.native-contacts .catalog-row p {
+  margin: 0;
+  font-size: 11px;
+}
+.native-contacts .catalog-row small {
+  font-size: 9px;
+}
 .naver-comments {
   margin-top: 30px;
   padding-top: 22px;
