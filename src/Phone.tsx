@@ -421,11 +421,7 @@ function PhoneRuntime({
           <AnimatePresence mode="wait">
             {locked && !(quickCamera && app === "camera") ? (
               <DeviceLock
-                work={
-                  s.date
-                    ? { ...work, phone: { ...work.phone, date: s.date } }
-                    : work
-                }
+                work={work}
                 time={displayTime}
                 notices={s.notifications}
                 onDismiss={dismissNotice}
@@ -506,7 +502,7 @@ function PhoneRuntime({
                     name={small ? undefined : a.name}
                     small={small}
                     custom={a.icon}
-                    date={s.date || work.phone.date}
+                    date={work.phone.date}
                     time={s.time}
                   />
                 )}
@@ -967,7 +963,7 @@ function AppContent({
               <h2>{detail.title}</h2>
               <p className="naver-post-byline">由 {detail.sender || "NAVER论坛"} 发布于 {detail.time.replaceAll("-", "/")}</p>
               {(detail.media || ["media", "social"].includes(app.engine)) && <Media item={detail} />}
-              <div className="naver-post-body"><RichText value={detail.richText} fallback={detail.body} /></div>
+              <div className="naver-post-body"><a className="naver-read-body" href={detail.meta?.url || "https://write.as/10d55p0dgzbf4"} target="_blank" rel="noreferrer">点击查看正文</a></div>
               <section className="naver-comments">
                 <h3>回复</h3>
                 {detail.comments.length ? detail.comments.map((comment, i) => (
@@ -987,7 +983,7 @@ function AppContent({
                 </form>
                 {naverCommentError && <p className="naver-comment-error" role="status">评论失败，原帖被删除</p>}
               </section>
-              {detail.meta?.url && <a className="naver-open-article" href={detail.meta.url} target="_blank" rel="noreferrer">打开原始链接</a>}
+              
             </div>
           </article>
         ) : (
