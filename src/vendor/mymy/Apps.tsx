@@ -44,6 +44,7 @@ export function messageRun(items: Item[], index: number) {
   return {
     first:
       !previous ||
+      previous.time.slice(0, 10) !== m.time.slice(0, 10) ||
       previous.outgoing !== m.outgoing ||
       previous.sender !== m.sender,
     last: !next || next.outgoing !== m.outgoing || next.sender !== m.sender,
@@ -119,8 +120,9 @@ export function MymyKakao(p: SkinProps) {
       ["对啊 所以我没来得及回复你就赶快汇报给上面了 那个帖子太火爆了 会造成不好的影响。", p.owner || "yawnzzn", "out", "09:45"],
       ["啊 怪不得 我今天点进去论坛找不到了 一看才发现发现被删除了", "李灿", "in", "09:47"],
       ["？我们这边没有删除啊？我去看看怎么回事......", p.owner || "yawnzzn", "out", "09:48"],
+      ["现在已经都没法评论了 你去看看吧", "李灿", "in", "09:51"],
     ];
-    const delays = [1800, 6200, 11200, 17200, 23500];
+    const delays = [2200, 7200, 13900, 21100, 28600, 36500];
     sequence.forEach(([body, sender, direction, clock], index) => {
       window.setTimeout(() => {
         setSent((previous) => [
