@@ -292,7 +292,7 @@ export function NativeSettings({
             {restartConfirm && (
               <div className="settings-restart-confirm" role="alertdialog" aria-modal="true" aria-labelledby="restart-title">
                 <strong id="restart-title">确定重新开始吗？</strong>
-                <p>这会清空当前聊天记录、通知和剧情操作进度，并回到李灿发来开场消息的状态。此操作无法撤销。</p>
+                <p>确认后，故事将从头开始，当前进度将被清空。此操作无法撤销。</p>
                 <div>
                   <button onClick={() => setRestartConfirm(false)}>取消</button>
                   <button
