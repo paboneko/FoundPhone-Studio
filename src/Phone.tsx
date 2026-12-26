@@ -1029,7 +1029,7 @@ function AppContent({
               <h2>{detail.title}</h2>
               <p className="naver-post-byline">由 {detail.sender || "NAVER论坛"} 发布于 {detail.time.replaceAll("-", "/")}</p>
               {(detail.media || ["media", "social"].includes(app.engine)) && <Media item={detail} />}
-              <div className="naver-post-body"><a className="naver-read-body" href={detail.meta?.url || "https://write.as/10d55p0dgzbf4"} target="_blank" rel="noreferrer">点击查看正文</a></div>
+              <div className="naver-post-body">{detail.meta?.url ? <a className="naver-read-body" href={detail.meta.url} target="_blank" rel="noreferrer">点击查看正文</a> : <p>{detail.body}</p>}</div>
               <section className="naver-comments">
                 <h3>回复</h3>
                 {detail.comments.length ? detail.comments.map((comment, i) => (
@@ -1043,7 +1043,13 @@ function AppContent({
                     </div>
                   </div>
                 )) : <p className="naver-empty-replies">暂时还没有回复，来发表第一条吧。</p>}
-                <form className="naver-reply-form" onSubmit={(e) => { e.preventDefault(); if (naverComment.trim()) setNaverCommentError(true); }}>
+                <form className="naver-reply-form" onSubmit={(e) => {
+                  e.preventDefault();
+                  if (naverComment.trim()) {
+                    setNaverCommentError(true);
+                    onUi?.("breakingNewsTriggered", true);
+                  }
+                }}>
                   <textarea aria-label="发表评论" placeholder="写下你的回复…" value={naverComment} onChange={(e) => { setNaverComment(e.target.value); setNaverCommentError(false); }} />
                   <button type="submit" disabled={!naverComment.trim()}>发送</button>
                 </form>
