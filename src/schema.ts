@@ -203,6 +203,6 @@ export function safeMedia(value: string) {
   } catch {
     decodedValue = value;
   }
-  const repositoryImage = /^https:\/\/raw\.githubusercontent\.com\/paboneko\/FoundPhone-Studio\/main\/(?:[a-f0-9-]+|微信图片_20261223205855_(?:32|33|34)_2151)\.jpg$/i.test(decodedValue) || ["download.webp", "download.jpg", "download.png", "wallpaper.jpg", "无敌破坏王2.jpg", "wonder girls.jpg"].some((name) => decodedValue === `https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/${name}`);
+  const repositoryImage = /^https:\/\/raw\.githubusercontent\.com\/paboneko\/FoundPhone-Studio\/main\/(?:[a-f0-9-]+|微信图片_20261223205855_(?:32|33|34)_2151)\.jpg$/i.test(decodedValue) || ["download.webp", "download.jpg", "download.png", "wallpaper.jpg", "无敌破坏王2.jpg", "wonder girls.jpg", "yawnzzn.jpg", "kaikamal.jpg"].some((name) => decodedValue === `https://raw.githubusercontent.com/paboneko/FoundPhone-Studio/main/${name}`);
   return dataUrl || repositoryImage ? value : "";
 }
