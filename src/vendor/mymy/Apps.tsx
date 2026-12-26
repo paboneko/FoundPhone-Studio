@@ -64,13 +64,13 @@ function Back({ onClick }: { onClick: () => void }) {
 }
 export function MymyKakao(p: SkinProps) {
   const [tab, setTab] = useSkinState<string>(p, "mymyTab", "聊天"),
-    [sent, setSent] = useSkinState<string[]>(p, "mymyKktSent", []),
+    [sent, setSent] = useSkinState<string[]>(p, "mymyKktSentV4", []),
     [draft, setDraft] = useState(""),
     [query, setQuery] = useState(""),
     [menu, setMenu] = useState(false);
   const [leeFlow, setLeeFlow] = useSkinState<string>(
     p,
-    "mymyKktLeeReplyFlowV3",
+    "mymyKktLeeReplyFlowV4",
     "idle",
   );
   const list = grouped(p.items),
@@ -192,7 +192,7 @@ export function MymyKakao(p: SkinProps) {
             {!messages.length && <Blank />}
           </div>
           <form
-            className={"kzinp" + (p.thread === "李灿" && leeFlow.startsWith("reply-") ? " kzinp-suggested" : "")}
+            className={"kzinp" + (p.thread === "李灿" && leeFlow.startsWith("reply-") ? " kzinp-suggested" : "") + (p.thread === "李灿" && leeFlow.startsWith("waiting-") ? " kzinp-waiting" : "")}
             onSubmit={(e) => {
               e.preventDefault();
               if (draft.trim()) {
@@ -247,8 +247,9 @@ export function MymyKakao(p: SkinProps) {
             </button>
             <input
               aria-label="KKT消息"
-              placeholder={p.thread === "李灿" && leeFlow.startsWith("reply-") ? "点击发送继续对话" : "输入消息"}
+              placeholder={p.thread === "李灿" && leeFlow.startsWith("reply-") ? "点击发送继续对话" : p.thread === "李灿" && leeFlow.startsWith("waiting-") ? "李灿正在回复…" : "输入消息"}
               value={draft}
+              disabled={p.thread === "李灿" && leeFlow.startsWith("waiting-")}
               maxLength={2000}
               onChange={(e) => setDraft(e.target.value)}
             />
@@ -256,7 +257,7 @@ export function MymyKakao(p: SkinProps) {
             <button
               className={draft.trim() ? "go" : ""}
               aria-label="发送KKT消息"
-              disabled={!draft.trim()}
+              disabled={!draft.trim() || (p.thread === "李灿" && leeFlow.startsWith("waiting-"))}
             >
               ↑
             </button>
