@@ -959,10 +959,7 @@ export function NaverSkin(p: Props) {
   const filtered = news.filter((item) =>
     (item.title + item.body + item.sender).toLowerCase().includes(query.toLowerCase()),
   );
-  const open = (item: Item) => {
-    p.onRead(item.id);
-    p.onItem(item);
-  };
+  const open = (item: Item) => p.onItem(item);
   return (
     <div className="catalog-skin naver-home">
       <div className="naver-home-scroll">
