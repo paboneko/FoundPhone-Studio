@@ -165,7 +165,10 @@ export function MymyKakao(p: SkinProps) {
                     onClick={() => {
                       if (m.meta.local === "true") return;
                       if (m.meta.appTarget) {
-                        p.onOpenApp?.(m.meta.appTarget);
+                        p.onOpenApp?.(
+                          m.meta.appTarget,
+                          m.meta.appTarget === "naver" ? "naver-hot-20260822" : undefined,
+                        );
                         return;
                       }
                       if (m.meta.url) {
