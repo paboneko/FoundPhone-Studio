@@ -299,7 +299,7 @@ export function NativeSettings({
                     className="settings-restart-confirm-action"
                     onClick={() => {
                       setRestartConfirm(false);
-                      onRestart();
+                      onRestart?.();
                     }}
                   >
                     重新开始
