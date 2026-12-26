@@ -222,16 +222,22 @@ function PhoneRuntime({
       .get(work.id)
       .then((saved) => {
         if (!active) return;
-        if (saved && saved.state.revision === work.updatedAt)
+        if (saved && saved.state.revision === work.updatedAt) {
           setOwn(saved.state);
-        else {
-          setOwn(dispatch(work, initialRuntime(work), "start"));
+          // Existing notifications belong to the restored session; don't replay them on reopen.
+          noticesSeen.current = saved.state.notifications.length;
+        } else {
+          const fresh = dispatch(work, initialRuntime(work), "start");
+          setOwn(fresh);
+          noticesSeen.current = fresh.notifications.length;
           if (saved) setLoadError("作品已更新，已开始新的进度。");
         }
         setReady(true);
       })
       .catch(() => {
-        setOwn(dispatch(work, initialRuntime(work), "start"));
+        const fresh = dispatch(work, initialRuntime(work), "start");
+        setOwn(fresh);
+        noticesSeen.current = fresh.notifications.length;
         setLoadError("无法读取本地存档。本次仍可游玩。");
         setReady(true);
       });
