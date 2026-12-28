@@ -411,16 +411,13 @@
       },
       {
         "id": "mail-kai-record",
-        "title": "",
+        "title": "（无主题）",
         "body": "",
         "time": "2026-09-04 13:13",
         "sender": "kaikamal0814@gmail.com",
         "kind": "file",
         "unlock": "kaiMailUnlocked",
         "meta": {
-          "from": "kaikamal0814@gmail.com",
-          "attachment": "待补充",
-          "fileName": "待补充",
           "email": "kaikamal0814@gmail.com"
         }
       }
