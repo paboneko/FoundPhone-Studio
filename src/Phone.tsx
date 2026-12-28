@@ -978,7 +978,7 @@ function PhoneRuntime({
               onClick={() => {
                 const current = runtimeRef.current;
                 const notice = "KakaoTalk：后辈：前辈 你让我调查的六年前的案件信息我都发给你了。";
-                const mailNotice = "邮件：收到来自 buzongyaodehoubei@gmail.com 的新邮件";
+                const mailNotice = "邮件：收到来自 buzhongyaodehoubei@gmail.com 的新邮件";
                 const next = {
                   ...current,
                   date: "2026-09-04",
