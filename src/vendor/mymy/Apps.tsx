@@ -73,6 +73,9 @@ export function MymyKakao(p: SkinProps) {
     "mymyKktLeeReplyFlowV4",
     "idle",
   );
+  const [caseFlow, setCaseFlow] = useSkinState<string>(p, "mymyKktCaseFlowV1", "idle");
+  const [juniorFlow, setJuniorFlow] = useSkinState<string>(p, "mymyKktJuniorFlowV1", "idle");
+  const [kaiFlow, setKaiFlow] = useSkinState<string>(p, "mymyKktKaiFlowV1", "idle");
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread),
@@ -120,6 +123,20 @@ export function MymyKakao(p: SkinProps) {
       return () => window.clearTimeout(timer);
     }
   }, [p.thread, leeFlow, messages.some((m) => m.id === "chat-leechan-20260903-0")]);
+  useEffect(() => {
+    if (p.thread === "局长" && p.ui?.directorUnlocked === true && caseFlow === "idle") {
+      setDraft("收到");
+      setCaseFlow("reply-ready");
+    }
+    if (p.thread === "后辈" && p.ui?.juniorUnlocked === true && juniorFlow === "idle") {
+      setDraft("辛苦了。还有，这件事暂时先别跟其他人提起，麻烦你保密。");
+      setJuniorFlow("reply-ready");
+    }
+    if (p.thread === "休宁凯" && p.ui?.kaiUnlocked === true && kaiFlow === "idle") {
+      setDraft("我最近在调查一个案件，死的是一个作家，你应该刷到了吧？");
+      setKaiFlow("reply-1");
+    }
+  }, [p.thread, p.ui?.directorUnlocked, p.ui?.juniorUnlocked, p.ui?.kaiUnlocked, caseFlow, juniorFlow, kaiFlow]);
   return (
     <div className="mymy-ui mymy-kakao" data-mymy="kakao">
       {p.thread ? (
@@ -200,7 +217,47 @@ export function MymyKakao(p: SkinProps) {
               e.preventDefault();
               if (draft.trim()) {
                 const body = draft.trim();
-                if (p.thread === "李灿" && leeFlow.startsWith("reply-")) {
+                if (p.thread === "局长" && caseFlow === "reply-ready") {
+                  setSent((prev) => [...prev, JSON.stringify(["局长", body, "2026-09-03 10:03", p.owner || "yawnzzn", "out"])]);
+                  setDraft("");
+                  setCaseFlow("done");
+                  p.onUi?.("caseCalendarUnlocked", true);
+                } else if (p.thread === "后辈" && juniorFlow === "reply-ready") {
+                  setSent((prev) => [...prev, JSON.stringify(["后辈", body, "2026-09-04 13:04", p.owner || "yawnzzn", "out"])]);
+                  setDraft("");
+                  setJuniorFlow("done");
+                  p.onUi?.("kaiUnlocked", true);
+                } else if (p.thread === "休宁凯" && kaiFlow === "reply-1") {
+                  setSent((prev) => [...prev, JSON.stringify(["休宁凯", body, "2026-09-04 13:09", p.owner || "yawnzzn", "out"])]);
+                  setDraft("");
+                  setKaiFlow("waiting-1");
+                  window.setTimeout(() => {
+                    setSent((prev) => [...prev,
+                      JSON.stringify(["休宁凯", "啊......", "2026-09-04 13:09", "休宁凯", "in"]),
+                      JSON.stringify(["休宁凯", "我知道哥你要问什么了。", "2026-09-04 13:09", "休宁凯", "in"]),
+                      JSON.stringify(["休宁凯", "我在那里工作过的事情，哥不会告诉别人吧？好不容易才糊弄过去......", "2026-09-04 13:10", "休宁凯", "in"])
+                    ]);
+                    setDraft("我是那种人吗？你好好配合我现在的调查就行。把你当时那个记录给我一份。");
+                    setKaiFlow("reply-2");
+                  }, 900);
+                } else if (p.thread === "休宁凯" && kaiFlow === "reply-2") {
+                  setSent((prev) => [...prev, JSON.stringify(["休宁凯", body, "2026-09-04 13:11", p.owner || "yawnzzn", "out"])]);
+                  setDraft("");
+                  setKaiFlow("waiting-2");
+                  window.setTimeout(() => {
+                    setSent((prev) => [...prev, JSON.stringify(["休宁凯", "唉 我知道了", "2026-09-04 13:11", "休宁凯", "in"])]);
+                    p.onUi?.("kaiMailUnlocked", true);
+                    window.setTimeout(() => {
+                      setSent((prev) => [...prev, JSON.stringify(["休宁凯", "哥一定要保密啊！！！！", "2026-09-04 13:12", "休宁凯", "in"])]);
+                      setDraft("知道啦 就这一次哦......");
+                      setKaiFlow("reply-3");
+                    }, 900);
+                  }, 900);
+                } else if (p.thread === "休宁凯" && kaiFlow === "reply-3") {
+                  setSent((prev) => [...prev, JSON.stringify(["休宁凯", body, "2026-09-04 13:13", p.owner || "yawnzzn", "out"])]);
+                  setDraft("");
+                  setKaiFlow("done");
+                } else if (p.thread === "李灿" && leeFlow.startsWith("reply-")) {
                   const step = Number(leeFlow.slice(-1));
                   const playerClock = ["09:43", "09:45", "09:48"][step - 1];
                   const leeReplies = [
