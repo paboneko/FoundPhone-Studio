@@ -76,7 +76,7 @@ export function MymyKakao(p: SkinProps) {
   const [caseFlow, setCaseFlow] = useSkinState<string>(p, "mymyKktCaseFlowV1", "idle");
   const [juniorFlow, setJuniorFlow] = useSkinState<string>(p, "mymyKktJuniorFlowV1", "idle");
   const [kaiFlow, setKaiFlow] = useSkinState<string>(p, "mymyKktKaiFlowV1", "idle");
-  const [readThreads, setReadThreads] = useSkinState<string[]>(p, "mymyKktReadThreadsV1", []);
+  const [readMessageIds, setReadMessageIds] = useSkinState<string[]>(p, "mymyKktReadMessageIdsV1", []);
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread),
@@ -113,8 +113,11 @@ export function MymyKakao(p: SkinProps) {
   }, [p.thread, messages.length]);
   useEffect(() => {
     if (!p.thread) return;
-    setReadThreads((previous) => previous.includes(p.thread) ? previous : [...previous, p.thread]);
-    p.items.filter((item) => item.title === p.thread && item.meta.unread).forEach((item) => p.onRead(item.id));
+    const unreadIds = p.items.filter((item) => item.title === p.thread && item.meta.unread).map((item) => item.id);
+    if (unreadIds.length) {
+      setReadMessageIds((previous) => [...new Set([...previous, ...unreadIds])]);
+      unreadIds.forEach((id) => p.onRead(id));
+    }
   }, [p.thread]);
   useEffect(() => {
     if (
@@ -412,10 +415,11 @@ export function MymyKakao(p: SkinProps) {
                     className="kzkr kzkcr"
                     key={g.title}
                     onClick={() => {
-                      setReadThreads((previous) =>
-                        previous.includes(g.title) ? previous : [...previous, g.title],
-                      );
-                      if (last.meta.unread) p.onRead(last.id);
+                      const unreadIds = g.items.filter((item) => item.meta.unread).map((item) => item.id);
+                      if (unreadIds.length) {
+                        setReadMessageIds((previous) => [...new Set([...previous, ...unreadIds])]);
+                        unreadIds.forEach((id) => p.onRead(id));
+                      }
                       p.onThread(g.title);
                     }}
                   >
@@ -427,7 +431,7 @@ export function MymyKakao(p: SkinProps) {
                     <span className="kzkmt">
                       {last.time.slice(-5)}
                       {last.meta.unread &&
-                        !readThreads.includes(g.title) &&
+                        !readMessageIds.includes(last.id) &&
                         !(g.title === "李灿" && leeFlow !== "idle") && (
                           <i className="kzkbd">{last.meta.unread}</i>
                         )}
