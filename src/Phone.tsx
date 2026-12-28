@@ -572,7 +572,27 @@ function PhoneRuntime({
                   onRead={(id) => event("read", id)}
                   onEdit={(item) => onEdit?.(app, item)}
                   onAdd={() => onAdd?.(app)}
-                  onBack={() => setApp("")}
+                  onBack={() => {
+                    const current = runtimeRef.current;
+                    const newsWasRead = current.read.includes("naver-breaking-20260903");
+                    if (app === "naver" && newsWasRead && current.variables.directorUnlocked !== true) {
+                      const updatedUi = {
+                        ...current.ui,
+                        kakao: { ...current.ui?.kakao, directorUnlocked: true },
+                      };
+                      const next = dispatch(work, { ...current, ui: updatedUi }, "variable", "ui:naver:directorUnlocked");
+                      const notice = "KakaoTalk：局长：这起案件现在正式交由我们跟进。明天去一趟案发地，现场情况需要你亲自确认。";
+                      next.variables = { ...next.variables, directorUnlocked: true };
+                      if (!next.notifications.includes(notice)) next.notifications = [...next.notifications, notice];
+                      noticesSeen.current = Math.max(0, next.notifications.length - 1);
+                      update(next);
+                      if (!locked && work.phone.notifications) {
+                        setBanner(notice);
+                        window.setTimeout(() => setBanner((active) => active === notice ? "" : active), 6500);
+                      }
+                    }
+                    setApp("");
+                  }}
                   initialItemId={launchItemId}
                   onOpenApp={(id, itemId) => {
                     setLaunchItemId(itemId || "");
