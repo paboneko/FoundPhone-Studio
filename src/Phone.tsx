@@ -580,15 +580,18 @@ function PhoneRuntime({
                   onNotify={pushNotification}
                   onUi={(key, value) => {
                     const current = runtimeRef.current;
+                    const updatedUi = {
+                      ...current.ui,
+                      [app]: { ...current.ui?.[app], [key]: value },
+                    };
+                    if (key === "directorUnlocked" && value === true) {
+                      updatedUi.kakao = { ...current.ui?.kakao, directorUnlocked: true };
+                    }
                     const next = dispatch(
                       work,
                       {
                         ...current,
-                        ui: {
-                          ...current.ui,
-                          [app]: { ...current.ui?.[app], [key]: value },
-                        },
-                      },
+                        ui: updatedUi,
                       "variable",
                       `ui:${app}:${key}`,
                     );
@@ -931,6 +934,10 @@ function PhoneRuntime({
                     ...current.variables,
                     day2Unlocked: true,
                     juniorUnlocked: true,
+                  },
+                  ui: {
+                    ...current.ui,
+                    kakao: { ...current.ui?.kakao, juniorUnlocked: true },
                   },
                   notifications: current.notifications.includes(notice)
                     ? current.notifications
