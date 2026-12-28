@@ -1011,14 +1011,14 @@ function AppContent({
     () => items.find((item) => item.id === initialItemId) ?? null,
   );
   useEffect(() => {
-    if (!initialItemId || detail?.id === initialItemId) return;
+    if (!initialItemId) return;
     const target = items.find((item) => item.id === initialItemId);
-    if (target) {
+    if (target && detail?.id !== initialItemId) {
       setDetail(target);
       setNaverComment("");
       setNaverCommentError(false);
     }
-  }, [initialItemId, app.id, items, detail?.id]);
+  }, [initialItemId, app.id, items]);
   const [thread, setThread] = useState("");
   const [tab, setTab] = useState(app.tabs[0]);
   const [q, setQ] = useState("");
