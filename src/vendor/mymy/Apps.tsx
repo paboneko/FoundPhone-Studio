@@ -76,6 +76,7 @@ export function MymyKakao(p: SkinProps) {
   const [caseFlow, setCaseFlow] = useSkinState<string>(p, "mymyKktCaseFlowV1", "idle");
   const [juniorFlow, setJuniorFlow] = useSkinState<string>(p, "mymyKktJuniorFlowV1", "idle");
   const [kaiFlow, setKaiFlow] = useSkinState<string>(p, "mymyKktKaiFlowV1", "idle");
+  const [readThreads, setReadThreads] = useSkinState<string[]>(p, "mymyKktReadThreadsV1", []);
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread),
@@ -403,7 +404,13 @@ export function MymyKakao(p: SkinProps) {
                   <button
                     className="kzkr kzkcr"
                     key={g.title}
-                    onClick={() => p.onThread(g.title)}
+                    onClick={() => {
+                      setReadThreads((previous) =>
+                        previous.includes(g.title) ? previous : [...previous, g.title],
+                      );
+                      if (last.meta.unread) p.onRead(last.id);
+                      p.onThread(g.title);
+                    }}
                   >
                     <Avatar name={last.sender || g.title} src={last.avatar} />
                     <span className="kzkn">
@@ -412,9 +419,11 @@ export function MymyKakao(p: SkinProps) {
                     </span>
                     <span className="kzkmt">
                       {last.time.slice(-5)}
-                      {last.meta.unread && (
-                        <i className="kzkbd">{last.meta.unread}</i>
-                      )}
+                      {last.meta.unread &&
+                        !readThreads.includes(g.title) &&
+                        !(g.title === "李灿" && leeFlow !== "idle") && (
+                          <i className="kzkbd">{last.meta.unread}</i>
+                        )}
                     </span>
                   </button>
                 );
