@@ -342,6 +342,8 @@ function PhoneRuntime({
   const openNotification = (message: string, index = runtimeRef.current.notifications.indexOf(message)) => {
     if (index >= 0) dismissNotice(index);
     setBanner("");
+    setLocked(false);
+    setPinOpen(false);
     if (message.startsWith("KakaoTalk：")) {
       open("kakao", "", message.split("：")[1] || "");
       return;
@@ -762,8 +764,7 @@ function PhoneRuntime({
                       onOpen={(index) => {
                         const message = runtimeRef.current.notifications[index];
                         setPanel("");
-                        if (locked) beginUnlock();
-                        else if (message) openNotification(message, index);
+                        if (message) openNotification(message, index);
                       }}
                       onDismiss={dismissNotice}
                     />
@@ -1167,6 +1168,9 @@ function AppContent({
     }
   }, [initialItemId, items]);
   const [thread, setThread] = useState(initialThread || "");
+  useEffect(() => {
+    if (initialThread) setThread(initialThread);
+  }, [initialThread]);
   const [tab, setTab] = useState(app.tabs[0]);
   const [q, setQ] = useState("");
   const [pw, setPw] = useState("");
