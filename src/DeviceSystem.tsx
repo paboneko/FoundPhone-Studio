@@ -64,6 +64,7 @@ export function DeviceLock({
   date,
   notices,
   onDismiss,
+  onOpenNotification,
   pinOpen,
   setPinOpen,
   error,
@@ -76,6 +77,7 @@ export function DeviceLock({
   date?: string;
   notices: string[];
   onDismiss: (index: number) => void;
+  onOpenNotification: (index: number) => void;
   pinOpen: boolean;
   setPinOpen: (v: boolean) => void;
   error: string;
@@ -132,7 +134,7 @@ export function DeviceLock({
                 compact
                 notices={notices}
                 apps={work.apps}
-                onOpen={open}
+                onOpen={onOpenNotification}
                 onDismiss={onDismiss}
               />
             )}
