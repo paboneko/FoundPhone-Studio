@@ -309,7 +309,10 @@
           "body": "这起案件现在正式交由我们跟进。明天去一趟案发地，现场情况需要你亲自确认。",
           "time": "2026-09-03 10:02",
           "senderId": "boss",
-          "unlock": "directorUnlocked"
+          "unlock": "directorUnlocked",
+          "meta": {
+            "unread": "1"
+          }
         }
       ]
     },
@@ -328,7 +331,10 @@
           "body": "前辈 你让我调查的六年前的案件信息我都发给你了。",
           "time": "2026-09-04 13:02",
           "senderId": "junior",
-          "unlock": "juniorUnlocked"
+          "unlock": "juniorUnlocked",
+          "meta": {
+            "unread": "1"
+          }
         }
       ]
     },
@@ -349,7 +355,10 @@
           "senderId": "owner",
           "outgoing": true,
           "kind": "call",
-          "unlock": "kaiUnlocked"
+          "unlock": "kaiUnlocked",
+          "meta": {
+            "unread": "1"
+          }
         },
         {
           "id": "chat-kai-20260904-0",
