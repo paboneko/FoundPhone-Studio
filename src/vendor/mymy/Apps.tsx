@@ -112,6 +112,11 @@ export function MymyKakao(p: SkinProps) {
     if (node) node.scrollTop = node.scrollHeight;
   }, [p.thread, messages.length]);
   useEffect(() => {
+    if (!p.thread) return;
+    setReadThreads((previous) => previous.includes(p.thread) ? previous : [...previous, p.thread]);
+    p.items.filter((item) => item.title === p.thread && item.meta.unread).forEach((item) => p.onRead(item.id));
+  }, [p.thread]);
+  useEffect(() => {
     if (
       p.thread === "李灿" &&
       leeFlow === "idle" &&
@@ -233,14 +238,16 @@ export function MymyKakao(p: SkinProps) {
                   setDraft("");
                   setKaiFlow("waiting-1");
                   window.setTimeout(() => {
-                    setSent((prev) => [...prev,
-                      JSON.stringify(["休宁凯", "啊......", "2026-09-04 13:09", "休宁凯", "in"]),
-                      JSON.stringify(["休宁凯", "我知道哥你要问什么了。", "2026-09-04 13:09", "休宁凯", "in"]),
-                      JSON.stringify(["休宁凯", "我在那里工作过的事情，哥不会告诉别人吧？好不容易才糊弄过去......", "2026-09-04 13:10", "休宁凯", "in"])
-                    ]);
-                    setDraft("我是那种人吗？你好好配合我现在的调查就行。把你当时那个记录给我一份。");
-                    setKaiFlow("reply-2");
-                  }, 900);
+                    setSent((prev) => [...prev, JSON.stringify(["休宁凯", "啊......", "2026-09-04 13:09", "休宁凯", "in"])]);
+                    window.setTimeout(() => {
+                      setSent((prev) => [...prev, JSON.stringify(["休宁凯", "我知道哥你要问什么了。", "2026-09-04 13:09", "休宁凯", "in"])]);
+                      window.setTimeout(() => {
+                        setSent((prev) => [...prev, JSON.stringify(["休宁凯", "我在那里工作过的事情，哥不会告诉别人吧？好不容易才糊弄过去......", "2026-09-04 13:10", "休宁凯", "in"])]);
+                        setDraft("我是那种人吗？你好好配合我现在的调查就行。把你当时那个记录给我一份。");
+                        setKaiFlow("reply-2");
+                      }, 850);
+                    }, 850);
+                  }, 850);
                 } else if (p.thread === "休宁凯" && kaiFlow === "reply-2") {
                   setSent((prev) => [...prev, JSON.stringify(["休宁凯", body, "2026-09-04 13:11", p.owner || "yawnzzn", "out"])]);
                   setDraft("");
@@ -252,7 +259,7 @@ export function MymyKakao(p: SkinProps) {
                       setSent((prev) => [...prev, JSON.stringify(["休宁凯", "哥一定要保密啊！！！！", "2026-09-04 13:12", "休宁凯", "in"])]);
                       setDraft("知道啦 就这一次哦......");
                       setKaiFlow("reply-3");
-                    }, 900);
+                    }, 1100);
                   }, 900);
                 } else if (p.thread === "休宁凯" && kaiFlow === "reply-3") {
                   setSent((prev) => [...prev, JSON.stringify(["休宁凯", body, "2026-09-04 13:13", p.owner || "yawnzzn", "out"])]);
