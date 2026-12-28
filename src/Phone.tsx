@@ -138,6 +138,7 @@ function PhoneRuntime({
 }) {
   const [app, setApp] = useState("");
   const [launchItemId, setLaunchItemId] = useState("");
+  const [launchThread, setLaunchThread] = useState("");
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
   const [poweredOff, setPoweredOff] = useState(false);
@@ -326,9 +327,10 @@ function PhoneRuntime({
     for (const id of appSnapshots.current.keys())
       if (!recent.includes(id) && id !== app) appSnapshots.current.delete(id);
   };
-  const open = (id: string, itemId = "") => {
+  const open = (id: string, itemId = "", thread = "") => {
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
     setLaunchItemId(itemId);
+    setLaunchThread(thread);
     setApp(id);
     setKeyboard(false);
     setRecent((v) => [id, ...v.filter((a) => a !== id)].slice(0, 8));
@@ -337,12 +339,23 @@ function PhoneRuntime({
     onOpen?.(id);
     event("openApp", id);
   };
-  const openNotification = (message: string) => {
-    const target = notificationContent(message, work.apps).appId;
-    const itemId = message.includes("知名作家被发现在家中遇害")
-      ? "naver-breaking-20260903"
-      : "";
+  const openNotification = (message: string, index = runtimeRef.current.notifications.indexOf(message)) => {
+    if (index >= 0) dismissNotice(index);
     setBanner("");
+    if (message.startsWith("KakaoTalk：")) {
+      open("kakao", "", message.split("：")[1] || "");
+      return;
+    }
+    if (message.startsWith("邮件：")) {
+      open("mail");
+      return;
+    }
+    if (message.startsWith("日历：")) {
+      open("calendar");
+      return;
+    }
+    const target = notificationContent(message, work.apps).appId;
+    const itemId = message.includes("知名作家被发现在家中遇害") ? "naver-breaking-20260903" : "";
     open(target, itemId);
   };
   const installedApps = work.apps.filter((a) => a.installed);
@@ -541,6 +554,10 @@ function PhoneRuntime({
                 date={s.date || work.phone.date}
                 notices={s.notifications}
                 onDismiss={dismissNotice}
+                onOpenNotification={(index) => {
+                  const message = runtimeRef.current.notifications[index];
+                  if (message) openNotification(message, index);
+                }}
                 pinOpen={pinOpen}
                 setPinOpen={setPinOpen}
                 error={pinError}
@@ -594,8 +611,10 @@ function PhoneRuntime({
                     setApp("");
                   }}
                   initialItemId={launchItemId}
+                  initialThread={launchThread}
                   onOpenApp={(id, itemId) => {
                     setLaunchItemId(itemId || "");
+                    setLaunchThread("");
                     setApp(id);
                     setLaunchOrigin(screenOrigin);
                   }}
@@ -740,10 +759,11 @@ function PhoneRuntime({
                     <SystemNotifications
                       notices={s.notifications}
                       apps={work.apps}
-                      onOpen={() => {
+                      onOpen={(index) => {
+                        const message = runtimeRef.current.notifications[index];
                         setPanel("");
                         if (locked) beginUnlock();
-                        else openNotification(s.notifications.at(-1) || "");
+                        else if (message) openNotification(message, index);
                       }}
                       onDismiss={dismissNotice}
                     />
@@ -957,6 +977,7 @@ function PhoneRuntime({
               onClick={() => {
                 const current = runtimeRef.current;
                 const notice = "KakaoTalk：后辈：前辈 你让我调查的六年前的案件信息我都发给你了。";
+                const mailNotice = "邮件：收到来自 buzongyaodehoubei@gmail.com 的新邮件";
                 const next = {
                   ...current,
                   date: "2026-09-04",
@@ -972,12 +993,19 @@ function PhoneRuntime({
                     ...current.ui,
                     kakao: { ...current.ui?.kakao, juniorUnlocked: true },
                   },
-                  notifications: current.notifications.includes(notice)
-                    ? current.notifications
-                    : [...current.notifications, notice],
+                  notifications: [
+                    ...current.notifications.filter((item) => item !== notice && item !== mailNotice),
+                    notice,
+                    mailNotice,
+                  ],
                 };
-                noticesSeen.current = Math.max(0, next.notifications.length - 1);
+                noticesSeen.current = next.notifications.length;
                 update(next);
+                if (work.phone.notifications) {
+                  setBanner(notice);
+                  window.setTimeout(() => setBanner((active) => active === notice ? mailNotice : active), 2600);
+                  window.setTimeout(() => setBanner((active) => active === mailNotice ? "" : active), 9100);
+                }
                 setPoweredOff(false);
                 setApp("");
                 setPanel("");
@@ -1099,6 +1127,7 @@ function AppContent({
   onBack,
   onOpenApp,
   initialItemId,
+  initialThread,
   onSettings,
   onRestart,
   onUi,
@@ -1116,6 +1145,7 @@ function AppContent({
   onBack: () => void;
   onOpenApp: (id: string, itemId?: string) => void;
   initialItemId?: string;
+  initialThread?: string;
   onSettings?: () => void;
   onRestart?: () => void;
   onUi?: (key: string, value: UiValue) => void;
@@ -1136,7 +1166,7 @@ function AppContent({
       setNaverCommentError(false);
     }
   }, [initialItemId, items]);
-  const [thread, setThread] = useState("");
+  const [thread, setThread] = useState(initialThread || "");
   const [tab, setTab] = useState(app.tabs[0]);
   const [q, setQ] = useState("");
   const [pw, setPw] = useState("");
