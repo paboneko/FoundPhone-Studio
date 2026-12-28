@@ -190,7 +190,8 @@
       "name": "后辈",
       "phone": "010-****-0912",
       "bio": "工作后辈",
-      "avatar": ""
+      "avatar": "",
+      "email": "buzhongyaodehoubei@gmail.com"
     },
     {
       "id": "leechan",
@@ -198,6 +199,14 @@
       "phone": "010-****-0624",
       "bio": "朋友",
       "avatar": ""
+    },
+    {
+      "id": "kai",
+      "name": "休宁凯",
+      "phone": "010-****-0814",
+      "bio": "朋友",
+      "avatar": "",
+      "email": "kaikamal0814@gmail.com"
     }
   ],
   "chats": [
@@ -295,6 +304,52 @@
           "body": "如果我们擅自采取删除的方式，反而会造成不好的结果。先再看看。",
           "time": "2026-08-30 09:39",
           "senderId": "boss"
+        },
+        {
+          "id": "chat-director-20260904-0",
+          "title": "局长",
+          "body": "这起案件现在正式交由我们跟进。明天去一趟案发地，现场情况需要你亲自确认。",
+          "time": "2026-09-03 10:02",
+          "senderId": "boss",
+          "unlock": "directorUnlocked"
+        }
+      ]
+    },
+    {
+      "id": "chat-junior",
+      "app": "kakao",
+      "title": "后辈",
+      "participants": [
+        "owner",
+        "junior"
+      ],
+      "messages": [
+        {
+          "id": "chat-junior-20260904-0",
+          "title": "后辈",
+          "body": "前辈 你让我调查的六年前的案件信息我都发给你了。",
+          "time": "2026-09-04 13:02",
+          "senderId": "junior",
+          "unlock": "juniorUnlocked"
+        }
+      ]
+    },
+    {
+      "id": "chat-kai",
+      "app": "kakao",
+      "title": "休宁凯",
+      "participants": [
+        "owner",
+        "kai"
+      ],
+      "messages": [
+        {
+          "id": "chat-kai-20260904-0",
+          "title": "休宁凯",
+          "body": "哥，我刚刚在忙，你打电话过来什么事？",
+          "time": "2026-09-04 13:08",
+          "senderId": "kai",
+          "unlock": "kaiUnlocked"
         }
       ]
     }
@@ -314,9 +369,52 @@
         }
       }
     ],
-    "calendar": [],
+    "calendar": [
+      {
+        "id": "calendar-case-site-20260904",
+        "title": "前往案发地调查",
+        "body": "提醒事项 · 9月4日",
+        "time": "2026-09-04 00:00",
+        "sender": "日历",
+        "kind": "event",
+        "unlock": "caseCalendarUnlocked",
+        "meta": {
+          "date": "2026-09-04",
+          "category": "调查安排"
+        }
+      }
+    ],
     "notes": [],
-    "mail": [],
+    "mail": [
+      {
+        "id": "mail-junior-hl-report",
+        "title": "大邱HL研究所违法实验及实验体伤人事件",
+        "body": "前辈，附件是六年前案件的相关资料。",
+        "time": "2026-09-04 13:03",
+        "sender": "buzhongyaodehoubei@gmail.com",
+        "kind": "file",
+        "unlock": "juniorUnlocked",
+        "meta": {
+          "from": "buzhongyaodehoubei@gmail.com",
+          "attachment": "大邱HL研究所违法实验及实验体伤人事件.pdf",
+          "fileName": "大邱HL研究所违法实验及实验体伤人事件.pdf"
+        }
+      },
+      {
+        "id": "mail-kai-record",
+        "title": "",
+        "body": "",
+        "time": "2026-09-04 13:13",
+        "sender": "kaikamal0814@gmail.com",
+        "kind": "file",
+        "unlock": "kaiMailUnlocked",
+        "meta": {
+          "from": "kaikamal0814@gmail.com",
+          "attachment": "待补充",
+          "fileName": "待补充"
+        }
+      }
+    ],
     "maps": [
       {
         "id": "map-hl-site",
@@ -693,6 +791,22 @@
         "time": "2026-09-01 18:28",
         "sender": "yawnzzn",
         "outgoing": true
+      }
+    ],
+    "phone": [
+      {
+        "id": "call-kai-missed-20260904",
+        "title": "休宁凯",
+        "body": "未接通话",
+        "time": "2026-09-04 10:30",
+        "sender": "yawnzzn",
+        "kind": "call",
+        "unlock": "day2Unlocked",
+        "meta": {
+          "direction": "outgoing",
+          "status": "未接通",
+          "duration": ""
+        }
       }
     ]
   },
