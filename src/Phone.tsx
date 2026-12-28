@@ -593,6 +593,7 @@ function PhoneRuntime({
                       {
                         ...current,
                         ui: updatedUi,
+                      },
                       "variable",
                       `ui:${app}:${key}`,
                     );
