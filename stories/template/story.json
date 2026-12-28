@@ -190,8 +190,7 @@
       "name": "后辈",
       "phone": "010-****-0912",
       "bio": "工作后辈",
-      "avatar": "",
-      "email": "buzhongyaodehoubei@gmail.com"
+      "avatar": ""
     },
     {
       "id": "leechan",
@@ -205,8 +204,7 @@
       "name": "休宁凯",
       "phone": "010-****-0814",
       "bio": "朋友",
-      "avatar": "",
-      "email": "kaikamal0814@gmail.com"
+      "avatar": ""
     }
   ],
   "chats": [
@@ -399,7 +397,7 @@
       {
         "id": "mail-junior-hl-report",
         "title": "大邱HL研究所违法实验及实验体伤人事件",
-        "body": "前辈，附件是六年前案件的相关资料。",
+        "body": "前辈，六年前案件的资料我整理好了，见附件：大邱HL研究所违法实验及实验体伤人事件.pdf",
         "time": "2026-09-04 13:03",
         "sender": "buzhongyaodehoubei@gmail.com",
         "kind": "file",
@@ -801,22 +799,6 @@
         "time": "2026-09-01 18:28",
         "sender": "yawnzzn",
         "outgoing": true
-      }
-    ],
-    "phone": [
-      {
-        "id": "call-kai-missed-20260904",
-        "title": "休宁凯",
-        "body": "未接通话",
-        "time": "2026-09-04 10:30",
-        "sender": "yawnzzn",
-        "kind": "call",
-        "unlock": "day2Unlocked",
-        "meta": {
-          "direction": "outgoing",
-          "status": "未接通",
-          "duration": ""
-        }
       }
     ]
   },
