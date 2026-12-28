@@ -535,6 +535,7 @@ function PhoneRuntime({
               <DeviceLock
                 work={work}
                 time={displayTime}
+                date={s.date || work.phone.date}
                 notices={s.notifications}
                 onDismiss={dismissNotice}
                 pinOpen={pinOpen}
