@@ -139,6 +139,7 @@ function PhoneRuntime({
   const [app, setApp] = useState("");
   const [launchItemId, setLaunchItemId] = useState("");
   const [launchThread, setLaunchThread] = useState("");
+  const [launchThreadNonce, setLaunchThreadNonce] = useState(0);
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
   const [poweredOff, setPoweredOff] = useState(false);
@@ -331,6 +332,7 @@ function PhoneRuntime({
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
     setLaunchItemId(itemId);
     setLaunchThread(thread);
+    if (thread) setLaunchThreadNonce((value) => value + 1);
     setApp(id);
     setKeyboard(false);
     setRecent((v) => [id, ...v.filter((a) => a !== id)].slice(0, 8));
@@ -614,6 +616,7 @@ function PhoneRuntime({
                   }}
                   initialItemId={launchItemId}
                   initialThread={launchThread}
+                  initialThreadNonce={launchThreadNonce}
                   onOpenApp={(id, itemId) => {
                     setLaunchItemId(itemId || "");
                     setLaunchThread("");
@@ -1129,6 +1132,7 @@ function AppContent({
   onOpenApp,
   initialItemId,
   initialThread,
+  initialThreadNonce,
   onSettings,
   onRestart,
   onUi,
@@ -1147,6 +1151,7 @@ function AppContent({
   onOpenApp: (id: string, itemId?: string) => void;
   initialItemId?: string;
   initialThread?: string;
+  initialThreadNonce?: number;
   onSettings?: () => void;
   onRestart?: () => void;
   onUi?: (key: string, value: UiValue) => void;
@@ -1170,7 +1175,7 @@ function AppContent({
   const [thread, setThread] = useState(initialThread || "");
   useEffect(() => {
     if (initialThread) setThread(initialThread);
-  }, [initialThread]);
+  }, [initialThread, initialThreadNonce]);
   const [tab, setTab] = useState(app.tabs[0]);
   const [q, setQ] = useState("");
   const [pw, setPw] = useState("");
