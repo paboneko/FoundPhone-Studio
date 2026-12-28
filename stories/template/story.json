@@ -344,6 +344,16 @@
       ],
       "messages": [
         {
+          "id": "chat-kai-call-20260904-1030",
+          "title": "休宁凯",
+          "body": "未接通话",
+          "time": "2026-09-04 10:30",
+          "senderId": "owner",
+          "outgoing": true,
+          "kind": "call",
+          "unlock": "kaiUnlocked"
+        },
+        {
           "id": "chat-kai-20260904-0",
           "title": "休宁凯",
           "body": "哥，我刚刚在忙，你打电话过来什么事？",
