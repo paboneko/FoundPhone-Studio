@@ -53,6 +53,7 @@ const fields: Record<string, Field[]> = {
   mail: [
     { key: "email", label: "发件地址" },
     { key: "recipient", label: "收件人" },
+    { key: "attachment", label: "附件" },
   ],
   discord: [
     { key: "server", label: "服务器名称" },
