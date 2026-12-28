@@ -140,6 +140,7 @@ function PhoneRuntime({
   const [launchItemId, setLaunchItemId] = useState("");
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
+  const [poweredOff, setPoweredOff] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
   const [quickCamera, setQuickCamera] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
@@ -579,20 +580,49 @@ function PhoneRuntime({
                   onNotify={pushNotification}
                   onUi={(key, value) => {
                     const current = runtimeRef.current;
-                    update(
-                      dispatch(
-                        work,
-                        {
-                          ...current,
-                          ui: {
-                            ...current.ui,
-                            [app]: { ...current.ui?.[app], [key]: value },
-                          },
+                    const next = dispatch(
+                      work,
+                      {
+                        ...current,
+                        ui: {
+                          ...current.ui,
+                          [app]: { ...current.ui?.[app], [key]: value },
                         },
-                        "variable",
-                        `ui:${app}:${key}`,
-                      ),
+                      },
+                      "variable",
+                      `ui:${app}:${key}`,
                     );
+                    const variables = { ...next.variables };
+                    let notice = "";
+                    if (key === "directorUnlocked" && value === true) {
+                      variables.directorUnlocked = true;
+                      notice = "KakaoTalk：局长：这起案件现在正式交由我们跟进。明天去一趟案发地，现场情况需要你亲自确认。";
+                    } else if (key === "caseCalendarUnlocked" && value === true) {
+                      variables.caseCalendarUnlocked = true;
+                      notice = "日历：9月4日前往案发地调查";
+                    } else if (key === "juniorUnlocked" && value === true) {
+                      variables.day2Unlocked = true;
+                      variables.juniorUnlocked = true;
+                      notice = "KakaoTalk：后辈：前辈 你让我调查的六年前的案件信息我都发给你了。";
+                    } else if (key === "kaiUnlocked" && value === true) {
+                      variables.kaiUnlocked = true;
+                      notice = "KakaoTalk：休宁凯：哥，我刚刚在忙，你打电话过来什么事？";
+                    } else if (key === "kaiMailUnlocked" && value === true) {
+                      variables.kaiMailUnlocked = true;
+                      notice = "邮件：收到来自 kaikamal0814@gmail.com 的新邮件";
+                    }
+                    next.variables = variables;
+                    if (notice && !next.notifications.includes(notice))
+                      next.notifications = [...next.notifications, notice];
+                    noticesSeen.current = Math.max(0, next.notifications.length - (notice ? 1 : 0));
+                    update(next);
+                    if (notice && !locked && work.phone.notifications) {
+                      setBanner(notice);
+                      window.setTimeout(() => setBanner((active) => active === notice ? "" : active), 6500);
+                    }
+                    if (key === "caseCalendarUnlocked" && value === true) {
+                      window.setTimeout(() => setPoweredOff(true), 3600);
+                    }
                   }}
                   work={work}
                 />
@@ -885,6 +915,51 @@ function PhoneRuntime({
               </div>
             </div>
           )}
+          {poweredOff && (
+            <button
+              type="button"
+              aria-label="开机"
+              onClick={() => {
+                const current = runtimeRef.current;
+                const notice = "KakaoTalk：后辈：前辈 你让我调查的六年前的案件信息我都发给你了。";
+                const next = {
+                  ...current,
+                  date: "2026-09-04",
+                  time: "13:00",
+                  clockRemainderMs: 0,
+                  variables: {
+                    ...current.variables,
+                    day2Unlocked: true,
+                    juniorUnlocked: true,
+                  },
+                  notifications: current.notifications.includes(notice)
+                    ? current.notifications
+                    : [...current.notifications, notice],
+                };
+                noticesSeen.current = Math.max(0, next.notifications.length - 1);
+                update(next);
+                setPoweredOff(false);
+                setApp("");
+                setPanel("");
+                setLocked(true);
+                setPinOpen(false);
+              }}
+              style={{
+                position: "absolute",
+                inset: 0,
+                zIndex: 10000,
+                width: "100%",
+                height: "100%",
+                border: 0,
+                borderRadius: 0,
+                background: "#000",
+                color: "#000",
+                cursor: "pointer",
+              }}
+            >
+              <span style={{ opacity: 0 }}>点按开机</span>
+            </button>
+          )}
           {keyboard && <DeviceKeyboard close={() => setKeyboard(false)} />}
           {loadError && (
             <button className="runtime-error" onClick={() => setLoadError("")}>
@@ -1055,8 +1130,12 @@ function AppContent({
   };
   const chats = [...new Set(shown.map((i) => i.title))];
   const back = () => {
-    if (detail) setDetail(null);
-    else if (thread) setThread("");
+    if (detail) {
+      const returnedFromNews = detail.id === "naver-breaking-20260903";
+      setDetail(null);
+      if (returnedFromNews && state.variables.directorUnlocked !== true)
+        onUi?.("directorUnlocked", true);
+    } else if (thread) setThread("");
     else onBack();
   };
   const Skin =
