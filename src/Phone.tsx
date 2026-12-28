@@ -197,6 +197,9 @@ function PhoneRuntime({
   }, [creator, ready]);
   const s = external ?? own;
   const runtimeRef = useRef(s);
+  useEffect(() => {
+    setPoweredOff(s.variables.phonePoweredOff === true);
+  }, [s.variables.phonePoweredOff]);
   runtimeRef.current = s;
   const update = (next: Runtime) => {
     runtimeRef.current = next;
@@ -626,7 +629,14 @@ function PhoneRuntime({
                       window.setTimeout(() => setBanner((active) => active === notice ? "" : active), 6500);
                     }
                     if (key === "caseCalendarUnlocked" && value === true) {
-                      window.setTimeout(() => setPoweredOff(true), 3600);
+                      window.setTimeout(() => {
+                        const latest = runtimeRef.current;
+                        update({
+                          ...latest,
+                          variables: { ...latest.variables, phonePoweredOff: true },
+                        });
+                        setPoweredOff(true);
+                      }, 3600);
                     }
                   }}
                   work={work}
@@ -936,6 +946,7 @@ function PhoneRuntime({
                     ...current.variables,
                     day2Unlocked: true,
                     juniorUnlocked: true,
+                    phonePoweredOff: false,
                   },
                   ui: {
                     ...current.ui,
