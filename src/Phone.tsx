@@ -1094,7 +1094,7 @@ function AppContent({
         app.id === "naver" ? (
           <article className="naver-post">
             <header className="naver-post-toolbar">
-              <span className="naver-back-mark">‹</span>
+              <button type="button" className="naver-back-mark" aria-label="返回NAVER" onClick={back}>‹</button>
               <strong>帖子详情</strong>
               <span className="naver-toolbar-icons"><Star size={23} /><Share2 size={23} /></span>
             </header>
