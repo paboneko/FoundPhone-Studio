@@ -1010,15 +1010,17 @@ function AppContent({
   const [detail, setDetail] = useState<Item | null>(
     () => items.find((item) => item.id === initialItemId) ?? null,
   );
+  const handledInitialItem = useRef("");
   useEffect(() => {
-    if (!initialItemId) return;
+    if (!initialItemId || handledInitialItem.current === initialItemId) return;
     const target = items.find((item) => item.id === initialItemId);
-    if (target && detail?.id !== initialItemId) {
+    if (target) {
+      handledInitialItem.current = initialItemId;
       setDetail(target);
       setNaverComment("");
       setNaverCommentError(false);
     }
-  }, [initialItemId, app.id, items]);
+  }, [initialItemId, items]);
   const [thread, setThread] = useState("");
   const [tab, setTab] = useState(app.tabs[0]);
   const [q, setQ] = useState("");
