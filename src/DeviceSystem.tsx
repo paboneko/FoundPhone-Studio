@@ -61,6 +61,7 @@ export function NativeComposer({
 export function DeviceLock({
   work,
   time,
+  date,
   notices,
   onDismiss,
   pinOpen,
@@ -72,6 +73,7 @@ export function DeviceLock({
 }: {
   work: Work;
   time: string;
+  date?: string;
   notices: string[];
   onDismiss: (index: number) => void;
   pinOpen: boolean;
@@ -119,7 +121,7 @@ export function DeviceLock({
                 weekday: "long",
                 timeZone: "UTC",
               }).format(
-                new Date((work.phone.date || "2026-09-03") + "T12:00:00Z"),
+                new Date((date || work.phone.date || "2026-09-03") + "T12:00:00Z"),
               )}
             </p>
             <h1>{time}</h1>
