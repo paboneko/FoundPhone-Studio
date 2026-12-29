@@ -356,9 +356,7 @@
           "outgoing": true,
           "kind": "call",
           "unlock": "kaiUnlocked",
-          "meta": {
-            "unread": "1"
-          }
+          "read": true
         },
         {
           "id": "chat-kai-20260904-0",
