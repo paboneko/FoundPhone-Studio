@@ -78,34 +78,34 @@ export function MymyKakao(p: SkinProps) {
   const [kaiFlow, setKaiFlow] = useSkinState<string>(p, "mymyKktKaiFlowV1", "idle");
   const [juniorConcernFlow, setJuniorConcernFlow] = useSkinState<string>(p, "mymyKktJuniorConcernFlowV1", "idle");
   const [readMessageIds, setReadMessageIds] = useSkinState<string[]>(p, "mymyKktReadMessageIdsV1", []);
-  const list = grouped(p.items),
+  const localMessages = sent.flatMap((raw, index) => {
+      try {
+        const entry: unknown = JSON.parse(raw);
+        if (
+          !Array.isArray(entry) ||
+          (entry.length !== 3 && entry.length !== 5) ||
+          !entry.every((v) => typeof v === "string")
+        )
+          return [];
+        return [
+          makeItem({
+            id: "local-kkt-" + index,
+            title: entry[0],
+            body: entry[1],
+            time: entry[2],
+            sender: entry[3] || p.owner || "机主",
+            outgoing: entry.length === 5 ? entry[4] === "out" : true,
+            meta: { local: "true" },
+          }),
+        ];
+      } catch {
+        return [];
+      }
+    }),
+    list = grouped([...p.items, ...localMessages]),
     messages = [
       ...p.items.filter((i) => i.title === p.thread),
-      ...sent.flatMap((raw, index) => {
-        try {
-          const entry: unknown = JSON.parse(raw);
-          if (
-            !Array.isArray(entry) ||
-            (entry.length !== 3 && entry.length !== 5) ||
-            !entry.every((v) => typeof v === "string") ||
-            entry[0] !== p.thread
-          )
-            return [];
-          return [
-            makeItem({
-              id: "local-kkt-" + index,
-              title: entry[0],
-              body: entry[1],
-              time: entry[2],
-              sender: entry[3] || p.owner || "机主",
-              outgoing: entry.length === 5 ? entry[4] === "out" : true,
-              meta: { local: "true" },
-            }),
-          ];
-        } catch {
-          return [];
-        }
-      }),
+      ...localMessages.filter((i) => i.title === p.thread),
     ],
     scroll = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -449,7 +449,7 @@ export function MymyKakao(p: SkinProps) {
                     <Avatar name={last.sender || g.title} src={last.avatar} />
                     <span className="kzkn">
                       <b>{g.title}</b>
-                      <small>{tab === "好友" ? last.sender : last.body}</small>
+                      <small>{last.body}</small>
                     </span>
                     <span className="kzkmt">
                       {last.time.slice(-5)}
