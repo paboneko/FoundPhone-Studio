@@ -335,6 +335,17 @@
           "meta": {
             "unread": "1"
           }
+        },
+        {
+          "id": "chat-junior-concern-20260904-0",
+          "title": "后辈",
+          "body": "前辈 您一个人真的没问题吗？",
+          "time": "2026-09-04 13:16",
+          "senderId": "junior",
+          "unlock": "juniorConcernUnlocked",
+          "meta": {
+            "unread": "1"
+          }
         }
       ]
     },
@@ -399,7 +410,19 @@
         }
       }
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "note-investigation-20260904",
+        "title": "调查笔记",
+        "body": "",
+        "time": "2026-09-04 13:20",
+        "sender": "备忘录",
+        "unlock": "memoUnlocked",
+        "meta": {
+          "category": "调查"
+        }
+      }
+    ],
     "mail": [
       {
         "id": "mail-junior-hl-report",
