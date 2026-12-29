@@ -76,6 +76,7 @@ export function MymyKakao(p: SkinProps) {
   const [caseFlow, setCaseFlow] = useSkinState<string>(p, "mymyKktCaseFlowV1", "idle");
   const [juniorFlow, setJuniorFlow] = useSkinState<string>(p, "mymyKktJuniorFlowV1", "idle");
   const [kaiFlow, setKaiFlow] = useSkinState<string>(p, "mymyKktKaiFlowV1", "idle");
+  const [juniorConcernFlow, setJuniorConcernFlow] = useSkinState<string>(p, "mymyKktJuniorConcernFlowV1", "idle");
   const [readMessageIds, setReadMessageIds] = useSkinState<string[]>(p, "mymyKktReadMessageIdsV1", []);
   const list = grouped(p.items),
     messages = [
@@ -145,7 +146,11 @@ export function MymyKakao(p: SkinProps) {
       setDraft("我最近在调查一个案件，死的是一个作家，你应该刷到了吧？");
       setKaiFlow("reply-1");
     }
-  }, [p.thread, p.ui?.directorUnlocked, p.ui?.juniorUnlocked, p.ui?.kaiUnlocked, caseFlow, juniorFlow, kaiFlow]);
+    if (p.thread === "后辈" && p.ui?.juniorConcernUnlocked === true && juniorConcernFlow === "idle") {
+      setDraft("不用担心 只是去印证一下我的猜想 不会有什么事的");
+      setJuniorConcernFlow("reply-1");
+    }
+  }, [p.thread, p.ui?.directorUnlocked, p.ui?.juniorUnlocked, p.ui?.kaiUnlocked, p.ui?.juniorConcernUnlocked, caseFlow, juniorFlow, kaiFlow, juniorConcernFlow]);
   return (
     <div className="mymy-ui mymy-kakao" data-mymy="kakao">
       {p.thread ? (
@@ -236,6 +241,24 @@ export function MymyKakao(p: SkinProps) {
                   setDraft("");
                   setJuniorFlow("done");
                   p.onUi?.("kaiUnlocked", true);
+                } else if (p.thread === "后辈" && juniorConcernFlow === "reply-1") {
+                  setSent((prev) => [...prev, JSON.stringify(["后辈", body, "2026-09-04 13:17", p.owner || "yawnzzn", "out"])]);
+                  setDraft("");
+                  setJuniorConcernFlow("waiting-1");
+                  window.setTimeout(() => {
+                    setSent((prev) => [...prev, JSON.stringify(["后辈", "前辈，您真的认为和那个孩子有关吗？可是局长不是说他一直在被严加看管......", "2026-09-04 13:18", "后辈", "in"])]);
+                    setDraft("所以我就更不会有事了 就当去看望一下 你继续跟进调查就行");
+                    setJuniorConcernFlow("reply-2");
+                  }, 850);
+                } else if (p.thread === "后辈" && juniorConcernFlow === "reply-2") {
+                  setSent((prev) => [...prev, JSON.stringify(["后辈", body, "2026-09-04 13:19", p.owner || "yawnzzn", "out"])]);
+                  setDraft("");
+                  setJuniorConcernFlow("waiting-2");
+                  window.setTimeout(() => {
+                    setSent((prev) => [...prev, JSON.stringify(["后辈", "好的。您注意安全。", "2026-09-04 13:20", "后辈", "in"])]);
+                    setJuniorConcernFlow("done");
+                    p.onUi?.("memoUnlocked", true);
+                  }, 850);
                 } else if (p.thread === "休宁凯" && kaiFlow === "reply-1") {
                   setSent((prev) => [...prev, JSON.stringify(["休宁凯", body, "2026-09-04 13:09", p.owner || "yawnzzn", "out"])]);
                   setDraft("");
