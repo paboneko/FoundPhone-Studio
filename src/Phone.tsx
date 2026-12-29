@@ -612,6 +612,31 @@ function PhoneRuntime({
                         window.setTimeout(() => setBanner((active) => active === notice ? "" : active), 6500);
                       }
                     }
+                    if (
+                      app === "mail" &&
+                      current.read.includes("mail-kai-record") &&
+                      current.variables.juniorConcernUnlocked !== true
+                    ) {
+                      const notice = "KakaoTalk：后辈：前辈 您一个人真的没问题吗？";
+                      const updatedUi = {
+                        ...current.ui,
+                        kakao: { ...current.ui?.kakao, juniorConcernUnlocked: true },
+                      };
+                      const next = {
+                        ...current,
+                        ui: updatedUi,
+                        variables: { ...current.variables, juniorConcernUnlocked: true },
+                        notifications: current.notifications.includes(notice)
+                          ? current.notifications
+                          : [...current.notifications, notice],
+                      };
+                      noticesSeen.current = Math.max(0, next.notifications.length - 1);
+                      update(next);
+                      if (!locked && work.phone.notifications) {
+                        setBanner(notice);
+                        window.setTimeout(() => setBanner((active) => active === notice ? "" : active), 6500);
+                      }
+                    }
                     setApp("");
                   }}
                   initialItemId={launchItemId}
@@ -662,6 +687,10 @@ function PhoneRuntime({
                     } else if (key === "kaiMailUnlocked" && value === true) {
                       variables.kaiMailUnlocked = true;
                       notice = "邮件：收到来自 kaikamal0814@gmail.com 的新邮件";
+                    }
+                    else if (key === "memoUnlocked" && value === true) {
+                      variables.memoUnlocked = true;
+                      notice = "备忘录：调查笔记";
                     }
                     next.variables = variables;
                     if (notice && !next.notifications.includes(notice))
