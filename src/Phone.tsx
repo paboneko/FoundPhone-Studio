@@ -664,6 +664,9 @@ function PhoneRuntime({
                     if (key === "directorUnlocked" && value === true) {
                       updatedUi.kakao = { ...current.ui?.kakao, directorUnlocked: true };
                     }
+                    if (key === "juniorConcernUnlocked" && value === true) {
+                      updatedUi.kakao = { ...current.ui?.kakao, juniorConcernUnlocked: true };
+                    }
                     const next = dispatch(
                       work,
                       {
