@@ -328,7 +328,9 @@ function PhoneRuntime({
     for (const id of appSnapshots.current.keys())
       if (!recent.includes(id) && id !== app) appSnapshots.current.delete(id);
   };
+  const yearEndLocked = s.variables.yearEndLocked === true;
   const open = (id: string, itemId = "", thread = "") => {
+    if (yearEndLocked && id !== "mail") return;
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
     setLaunchItemId(itemId);
     setLaunchThread(thread);
@@ -342,6 +344,7 @@ function PhoneRuntime({
     event("openApp", id);
   };
   const openNotification = (message: string, index = runtimeRef.current.notifications.indexOf(message)) => {
+    if (runtimeRef.current.variables.yearEndLocked === true) return;
     if (index >= 0) dismissNotice(index);
     setBanner("");
     setLocked(false);
@@ -373,6 +376,13 @@ function PhoneRuntime({
       setLocked(false);
       setPinOpen(false);
       event("password", pin);
+      if (runtimeRef.current.variables.yearEndLocked === true) {
+        setApp("mail");
+        setLaunchItemId("");
+        setPanel("");
+        setFolder("");
+        setBanner("");
+      }
     } else {
       setPinError("密码不正确");
       setPinOpen(true);
@@ -490,6 +500,7 @@ function PhoneRuntime({
           onPointerCancel={() => clearTimeout(pressTimer.current)}
           onPointerUp={(e) => {
             clearTimeout(pressTimer.current);
+            if (runtimeRef.current.variables.yearEndLocked === true) return;
             const box = e.currentTarget.getBoundingClientRect(),
               y = (e.clientY - box.top) / deviceScale,
               g = gesture.current;
@@ -529,9 +540,10 @@ function PhoneRuntime({
           <div className="wallpaper-orb orb-two" />
           <div className="status-bar">
             <button
-              onClick={() =>
-                setPanel(panel === "notification" ? "" : "notification")
-              }
+              onClick={() => {
+                if (runtimeRef.current.variables.yearEndLocked === true) return;
+                setPanel(panel === "notification" ? "" : "notification");
+              }}
               className="status-time"
               aria-label="通知中心"
             >
@@ -541,7 +553,10 @@ function PhoneRuntime({
             <div className="dynamic-island" />
             <button
               className="signals"
-              onClick={() => setPanel(panel === "control" ? "" : "control")}
+              onClick={() => {
+                if (runtimeRef.current.variables.yearEndLocked === true) return;
+                setPanel(panel === "control" ? "" : "control");
+              }}
               aria-label="控制中心"
             >
               <StatusGlyph kind="cellular" />
@@ -599,7 +614,9 @@ function PhoneRuntime({
                   onAdd={() => onAdd?.(app)}
                   onBack={() => {
                     const current = runtimeRef.current;
+                    if (current.variables.yearEndLocked === true) return;
                     const newsWasRead = current.read.includes("naver-breaking-20260903");
+                    if (current.variables.yearEndLocked === true) return;
                     if (app === "naver" && newsWasRead && current.variables.directorUnlocked !== true) {
                       const updatedUi = {
                         ...current.ui,
@@ -700,6 +717,25 @@ function PhoneRuntime({
                     } else if (key === "memoUnlocked" && value === true) {
                       variables.memoUnlocked = true;
                       notice = "备忘录：调查笔记";
+                    } else if (key === "yearEndMemoRead" && value === true) {
+                      variables.yearEndMemoRead = true;
+                      setBanner("电量不足：手机电量即将耗尽");
+                      window.setTimeout(() => {
+                        const latest = runtimeRef.current;
+                        update({
+                          ...latest,
+                          variables: {
+                            ...latest.variables,
+                            phonePoweredOff: true,
+                            yearEndSequenceReady: true,
+                          },
+                        });
+                        setBanner("");
+                        setPoweredOff(true);
+                        setApp("");
+                        setPanel("");
+                        setLocked(true);
+                      }, 2600);
                     }
                     next.variables = variables;
                     if (notice && !next.notifications.includes(notice))
@@ -1018,6 +1054,52 @@ function PhoneRuntime({
               aria-label="开机"
               onClick={() => {
                 const current = runtimeRef.current;
+                if (current.variables.yearEndSequenceReady === true) {
+                  const burst = [
+                    "电话：来自妈妈的未接来电",
+                    "KakaoTalk：妈妈：你在哪里？怎么一直不接电话？",
+                    "电话：来自局长的未接来电",
+                    "KakaoTalk：局长：联系不上你，看到消息马上回复。",
+                    "电话：来自后辈的未接来电",
+                    "KakaoTalk：后辈：前辈？您现在在哪里？怎么不回消息？",
+                    "电话：来自李灿的未接来电",
+                    "KakaoTalk：李灿：哥 你怎么不回消息？出什么事了？",
+                    "电话：来自休宁凯的未接来电",
+                    "KakaoTalk：休宁凯：哥？电话怎么打不通？你去哪了？",
+                    "KakaoTalk：妈妈：看到消息给我回个电话，别让我担心。",
+                    "NAVER新闻：警察失踪案三个月仍未破案",
+                  ];
+                  const next = {
+                    ...current,
+                    date: "2026-12-31",
+                    time: "22:00",
+                    clockRemainderMs: 0,
+                    variables: {
+                      ...current.variables,
+                      phonePoweredOff: false,
+                      yearEndSequenceReady: false,
+                      yearEndLocked: true,
+                      yearEndEmailUnlocked: true,
+                      juniorUnlocked: false,
+                      kaiMailUnlocked: false,
+                    },
+                    notifications: burst,
+                  };
+                  noticesSeen.current = burst.length;
+                  update(next);
+                  setPoweredOff(false);
+                  setApp("");
+                  setPanel("");
+                  setFolder("");
+                  setBanner("");
+                  setLocked(true);
+                  setPinOpen(false);
+                  burst.forEach((message, index) => {
+                    window.setTimeout(() => setBanner(message), 900 + index * 1250);
+                  });
+                  window.setTimeout(() => setBanner(""), 900 + burst.length * 1250 + 1800);
+                  return;
+                }
                 const notice = "KakaoTalk：后辈：前辈 你让我调查的六年前的案件信息我都发给你了。";
                 const mailNotice = "邮件：收到来自 buzhongyaodehoubei@gmail.com 的新邮件";
                 const next = {
@@ -1249,6 +1331,10 @@ function AppContent({
   const back = () => {
     if (detail) {
       const returnedFromNews = detail.id === "naver-breaking-20260903";
+      const returnedFromInvestigationNote =
+        app.id === "notes" &&
+        detail.id === "note-investigation-20260904" &&
+        state.variables.yearEndMemoRead !== true;
       const returnedFromKaiEmail =
         app.id === "mail" &&
         detail.id === "mail-kai-record" &&
@@ -1258,6 +1344,7 @@ function AppContent({
       if (returnedFromNews && state.variables.directorUnlocked !== true)
         onUi?.("directorUnlocked", true);
       if (returnedFromKaiEmail) onUi?.("juniorConcernUnlocked", true);
+      if (returnedFromInvestigationNote) onUi?.("yearEndMemoRead", true);
     } else if (thread) setThread("");
     else onBack();
   };
