@@ -668,6 +668,7 @@ function PhoneRuntime({
                   initialThread={launchThread}
                   initialThreadNonce={launchThreadNonce}
                   onOpenApp={(id, itemId) => {
+                    if (runtimeRef.current.variables.yearEndLocked === true && id !== "mail") return;
                     setLaunchItemId(itemId || "");
                     setLaunchThread("");
                     setApp(id);
