@@ -585,8 +585,12 @@ function PhoneRuntime({
                 setPinOpen={setPinOpen}
                 error={pinError}
                 onUnlock={unlock}
-                onLight={() => setPanel("light")}
+                onLight={() => {
+                  if (runtimeRef.current.variables.yearEndLocked === true) return;
+                  setPanel("light");
+                }}
                 onCamera={() => {
+                  if (runtimeRef.current.variables.yearEndLocked === true) return;
                   setQuickCamera(true);
                   open("camera");
                 }}
@@ -960,7 +964,7 @@ function PhoneRuntime({
               </div>
             </div>
           )}
-          {banner && !locked && (
+          {banner && (!locked || yearEndLocked) && (
             <button
               className="device-banner"
               onClick={() => {
