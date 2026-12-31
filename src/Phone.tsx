@@ -143,6 +143,8 @@ function PhoneRuntime({
   const [homeRequest, setHomeRequest] = useState(0);
   const [locked, setLocked] = useState(!creator);
   const [poweredOff, setPoweredOff] = useState(false);
+  const [finalCallStage, setFinalCallStage] = useState("");
+  const [finaleMessageCount, setFinaleMessageCount] = useState(0);
   const [pinOpen, setPinOpen] = useState(false);
   const [quickCamera, setQuickCamera] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
@@ -200,6 +202,10 @@ function PhoneRuntime({
   const s = external ?? own;
   const runtimeRef = useRef(s);
   useEffect(() => {
+    setFinalCallStage(typeof s.variables.finalCallStage === "string" ? s.variables.finalCallStage : "");
+    setFinaleMessageCount(typeof s.variables.finaleMessageCount === "number" ? s.variables.finaleMessageCount : 0);
+  }, [s.variables.finalCallStage, s.variables.finaleMessageCount]);
+  useEffect(() => {
     setPoweredOff(s.variables.phonePoweredOff === true);
   }, [s.variables.phonePoweredOff]);
   runtimeRef.current = s;
@@ -207,6 +213,65 @@ function PhoneRuntime({
     runtimeRef.current = next;
     setOwn(next);
     onRuntime?.(next);
+  };
+  const transitionFinale = (stage: string, count?: number) => {
+    setFinalCallStage(stage);
+    if (count !== undefined) setFinaleMessageCount(count);
+    const current = runtimeRef.current;
+    update({
+      ...current,
+      variables: {
+        ...current.variables,
+        finalCallStage: stage,
+        ...(count === undefined ? {} : { finaleMessageCount: count }),
+        ...(stage === "ended" ? { phonePoweredOff: true } : {}),
+      },
+    });
+  };
+  const finishFinale = () => {
+    transitionFinale("ended", 3);
+    setBanner("");
+    setPoweredOff(true);
+    setApp("");
+    setPanel("");
+    setLocked(true);
+    setPinOpen(false);
+  };
+  const startFinaleMessages = () => {
+    transitionFinale("messages", 0);
+    setApp("");
+    setPanel("");
+    setLocked(false);
+    setBanner("");
+    const messages = [
+      "KakaoTalk：未知：我知道你在看",
+      "KakaoTalk：未知：你是怎么拿到这部手机的？",
+      "KakaoTalk：未知：下一个就是你",
+    ];
+    messages.forEach((message, index) => {
+      window.setTimeout(() => {
+        const current = runtimeRef.current;
+        const stage = current.variables.finalCallStage === "chat" ? "chat" : "messages";
+        const next = {
+          ...current,
+          variables: { ...current.variables, finalCallStage: stage, finaleMessageCount: index + 1 },
+          notifications: current.notifications.includes(message)
+            ? current.notifications
+            : [...current.notifications, message],
+        };
+        update(next);
+        setFinalCallStage(stage);
+        setFinaleMessageCount(index + 1);
+        setBanner(message);
+        if (index === messages.length - 1) window.setTimeout(finishFinale, 2200);
+      }, 900 + index * 2200);
+    });
+  };
+  const answerFinalCall = () => {
+    transitionFinale("answer-line-1");
+    setLocked(false);
+    window.setTimeout(() => transitionFinale("answer-line-2"), 2100);
+    window.setTimeout(finishFinale, 4700);
   };
   const pushNotification = (message: string) => {
     const current = runtimeRef.current;
@@ -290,6 +355,9 @@ function PhoneRuntime({
   const restartStory = () => {
     if (creator || external) return;
     const fresh = dispatch(work, initialRuntime(work), "start");
+    setFinalCallStage("");
+    setFinaleMessageCount(0);
+    setPoweredOff(false);
     restoredSession.current = false;
     noticesSeen.current = 0;
     appSnapshots.current.clear();
@@ -330,6 +398,7 @@ function PhoneRuntime({
   };
   const yearEndLocked = s.variables.yearEndLocked === true;
   const open = (id: string, itemId = "", thread = "") => {
+    if (finalCallStage) return;
     if (yearEndLocked && id !== "mail") return;
     if (!work.apps.some((a) => a.id === id && a.installed)) return;
     setLaunchItemId(itemId);
@@ -344,6 +413,12 @@ function PhoneRuntime({
     event("openApp", id);
   };
   const openNotification = (message: string, index = runtimeRef.current.notifications.indexOf(message)) => {
+    if (message.startsWith("KakaoTalk：未知：") && (finalCallStage === "messages" || finalCallStage === "chat")) {
+      transitionFinale("chat", finaleMessageCount);
+      setBanner("");
+      return;
+    }
+    if (finalCallStage) return;
     if (runtimeRef.current.variables.yearEndLocked === true) return;
     if (index >= 0) dismissNotice(index);
     setBanner("");
@@ -500,7 +575,7 @@ function PhoneRuntime({
           onPointerCancel={() => clearTimeout(pressTimer.current)}
           onPointerUp={(e) => {
             clearTimeout(pressTimer.current);
-            if (runtimeRef.current.variables.yearEndLocked === true) return;
+            if (finalCallStage || runtimeRef.current.variables.yearEndLocked === true) return;
             const box = e.currentTarget.getBoundingClientRect(),
               y = (e.clientY - box.top) / deviceScale,
               g = gesture.current;
@@ -541,7 +616,7 @@ function PhoneRuntime({
           <div className="status-bar">
             <button
               onClick={() => {
-                if (runtimeRef.current.variables.yearEndLocked === true) return;
+                if (finalCallStage || runtimeRef.current.variables.yearEndLocked === true) return;
                 setPanel(panel === "notification" ? "" : "notification");
               }}
               className="status-time"
@@ -618,7 +693,15 @@ function PhoneRuntime({
                   onAdd={() => onAdd?.(app)}
                   onBack={() => {
                     const current = runtimeRef.current;
-                    if (current.variables.yearEndLocked === true) return;
+                    if (current.variables.yearEndLocked === true && app === "mail" && current.read.includes("mail-youth-20261231")) {
+                      transitionFinale("ringing");
+                      setApp("");
+                      setPanel("");
+                      setLocked(false);
+                      setBanner("");
+                      return;
+                    }
+                    if (finalCallStage || current.variables.yearEndLocked === true) return;
                     const newsWasRead = current.read.includes("naver-breaking-20260903");
                     if (current.variables.yearEndLocked === true) return;
                     if (app === "naver" && newsWasRead && current.variables.directorUnlocked !== true) {
@@ -668,6 +751,7 @@ function PhoneRuntime({
                   initialThread={launchThread}
                   initialThreadNonce={launchThreadNonce}
                   onOpenApp={(id, itemId) => {
+                    if (finalCallStage) return;
                     if (runtimeRef.current.variables.yearEndLocked === true && id !== "mail") return;
                     setLaunchItemId(itemId || "");
                     setLaunchThread("");
@@ -1053,7 +1137,7 @@ function PhoneRuntime({
               </div>
             </div>
           )}
-          {poweredOff && (
+          {poweredOff && finalCallStage !== "ended" && (
             <button
               type="button"
               aria-label="开机"
@@ -1157,6 +1241,42 @@ function PhoneRuntime({
             >
               <span style={{ opacity: 0 }}>点按开机</span>
             </button>
+          )}
+          {finalCallStage === "ringing" && (
+            <div style={{ position: "absolute", inset: 0, zIndex: 12000, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 22, background: "linear-gradient(180deg,#24252b,#090a0e)", color: "#fff", padding: 28, textAlign: "center" }}>
+              <div style={{ fontSize: 13, opacity: 0.72 }}>来电 · 作品内模拟</div>
+              <div style={{ width: 104, height: 104, borderRadius: 60, display: "grid", placeItems: "center", background: "#555861", fontSize: 42 }}>?</div>
+              <div><div style={{ fontSize: 29, fontWeight: 600 }}>未知来电</div><div style={{ marginTop: 8, opacity: 0.7 }}>号码未知</div></div>
+              <div style={{ display: "flex", gap: 64, marginTop: 42 }}>
+                <button onClick={startFinaleMessages} style={{ border: 0, borderRadius: 40, width: 76, height: 76, background: "#ff453a", color: "#fff", fontSize: 13 }}>挂断</button>
+                <button onClick={answerFinalCall} style={{ border: 0, borderRadius: 40, width: 76, height: 76, background: "#30d158", color: "#fff", fontSize: 13 }}>接通</button>
+              </div>
+            </div>
+          )}
+          {(finalCallStage === "answer-line-1" || finalCallStage === "answer-line-2") && (
+            <div style={{ position: "absolute", inset: 0, zIndex: 12000, display: "grid", placeItems: "center", background: "rgba(0,0,0,.94)", color: "#fff", padding: 34, textAlign: "center" }}>
+              <p style={{ fontSize: 22, lineHeight: 1.8, fontWeight: 500 }}>{finalCallStage === "answer-line-1" ? "虽然不知道你是怎么拿到这部手机的" : "总之，我找到你了"}</p>
+            </div>
+          )}
+          {finalCallStage === "chat" && (
+            <div style={{ position: "absolute", inset: 0, zIndex: 12000, display: "flex", flexDirection: "column", background: "#f5f5f7", color: "#171717", padding: 18 }}>
+              <div style={{ padding: "18px 8px", borderBottom: "1px solid #ddd", textAlign: "center", fontWeight: 700 }}>未知 · KakaoTalk</div>
+              <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 14, padding: "20px 4px" }}>
+                {["我知道你在看", "你是怎么拿到这部手机的？", "下一个就是你"].slice(0, finaleMessageCount).map((message, index) => (
+                  <div key={index} style={{ alignSelf: "flex-start", maxWidth: "82%", background: "#fff", borderRadius: "16px 16px 16px 4px", padding: "13px 16px", boxShadow: "0 1px 3px rgba(0,0,0,.08)" }}>{message}</div>
+                ))}
+              </div>
+              <div style={{ borderTop: "1px solid #ddd", padding: 14, color: "#888", textAlign: "center" }}>对方正在输入……</div>
+            </div>
+          )}
+          {finalCallStage === "messages" && <div style={{ position: "absolute", inset: 0, zIndex: 8000, pointerEvents: "none" }} />}
+          {finalCallStage === "ended" && (
+            <div style={{ position: "absolute", inset: 0, zIndex: 13000, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18, background: "#000", color: "#fff", textAlign: "center", padding: 28 }}>
+              <div style={{ fontSize: 12, letterSpacing: 3, opacity: 0.55 }}>END</div>
+              <h2 style={{ fontSize: 27, margin: 0 }}>故事结束</h2>
+              <p style={{ color: "#aaa", margin: 0 }}>手机已关机</p>
+              <button onClick={restartStory} style={{ marginTop: 28, padding: "14px 34px", borderRadius: 24, border: 0, background: "#fff", color: "#111", fontSize: 16, fontWeight: 600 }}>重新开始</button>
+            </div>
           )}
           {keyboard && <DeviceKeyboard close={() => setKeyboard(false)} />}
           {loadError && (
@@ -1431,14 +1551,14 @@ function AppContent({
             <small className="detail-meta">{detail.time} · {detail.sender}</small>
             <h2>{detail.title}</h2>
             {(detail.media || ["media", "social"].includes(app.engine)) && <Media item={detail} />}
-            {app.id === "mail" && detail.id === "mail-kai-record" ? (
+            {app.id === "mail" && (detail.id === "mail-kai-record" || detail.id === "mail-youth-20261231") ? (
               <a
                 className="mail-record-link"
-                href="https://write.as/08qur65rewn0b"
+                href={detail.id === "mail-youth-20261231" ? "https://write.as/xp5dqdssxdevb" : "https://write.as/08qur65rewn0b"}
                 target="_blank"
                 rel="noreferrer"
               >
-                点击查看休宁凯发送的记录 ↗
+                {detail.id === "mail-youth-20261231" ? "点击查看邮件内容 ↗" : "点击查看休宁凯发送的记录 ↗"}
               </a>
             ) : (
               <RichText value={detail.richText} fallback={detail.body} />
