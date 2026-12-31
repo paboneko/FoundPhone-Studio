@@ -1083,6 +1083,7 @@ function PhoneRuntime({
                       ...current.variables,
                       phonePoweredOff: false,
                       yearEndSequenceReady: false,
+                      yearEndNewsUnlocked: true,
                       yearEndLocked: true,
                       yearEndEmailUnlocked: true,
                       juniorUnlocked: false,
