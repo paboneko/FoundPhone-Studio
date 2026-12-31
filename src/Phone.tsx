@@ -552,7 +552,7 @@ function PhoneRuntime({
             const button = (e.target as HTMLElement).closest<HTMLElement>(
               "[data-app-id]",
             );
-            if (button) {
+            if (button && !finalCallStage) {
               pressTimer.current = setTimeout(() => {
                 gestureConsumed.current = true;
                 setContextApp(button.dataset.appId || "");
@@ -862,8 +862,8 @@ function PhoneRuntime({
                 importLayout={deviceLayout.importLayout}
                 error={deviceLayout.error}
                 open={open}
-                onFolder={setFolder}
-                search={() => setPanel("search")}
+                onFolder={(name) => { if (!finalCallStage) setFolder(name); }}
+                search={() => { if (!finalCallStage) setPanel("search"); }}
                 time={displayTime}
                 icon={(a, small) => (
                   <AppIcon
