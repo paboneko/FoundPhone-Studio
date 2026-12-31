@@ -549,7 +549,7 @@
         "favorite": false,
         "kind": "post",
         "comments": [],
-        "unlock": "yearEndSequenceReady",
+        "unlock": "yearEndNewsUnlocked",
         "meta": {
           "source": "NAVER新闻",
           "category": "社会",
