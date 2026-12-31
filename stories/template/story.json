@@ -442,13 +442,15 @@
       {
         "id": "mail-kai-record",
         "title": "（无主题）",
-        "body": "",
+        "body": "https://write.as/08qur65rewn0b",
         "time": "2026-09-04 13:13",
         "sender": "kaikamal0814@gmail.com",
-        "kind": "file",
+        "kind": "link",
         "unlock": "kaiMailUnlocked",
         "meta": {
-          "email": "kaikamal0814@gmail.com"
+          "email": "kaikamal0814@gmail.com",
+          "url": "https://write.as/08qur65rewn0b",
+          "linkTitle": "休宁凯发送的记录"
         }
       }
     ],
