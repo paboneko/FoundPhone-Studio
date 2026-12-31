@@ -145,7 +145,13 @@ export function NativeDetail({
           <div className="native-detail-scroll native-note-paper">
             <time>{item.time}</time>
             <h1>{item.title}</h1>
-            <RichText value={item.richText} fallback={item.body} />
+            {item.id === "note-investigation-20260904" ? (
+              <a className="mail-record-link" href="https://write.as/8oai48kjd44q0" target="_blank" rel="noreferrer">
+                点击查看调查笔记 ↗
+              </a>
+            ) : (
+              <RichText value={item.richText} fallback={item.body} />
+            )}
           </div>
           <footer className="native-detail-toolbar">
             <button aria-label="返回文件夹" onClick={back}>
