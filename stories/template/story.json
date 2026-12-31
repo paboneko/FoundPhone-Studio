@@ -423,7 +423,7 @@
           "url": "https://write.as/8oai48kjd44q0",
           "linkTitle": "调查笔记"
         },
-        "kind": "link"
+        "kind": "note"
       }
     ],
     "mail": [
@@ -448,7 +448,7 @@
         "body": "https://write.as/08qur65rewn0b",
         "time": "2026-09-04 13:13",
         "sender": "kaikamal0814@gmail.com",
-        "kind": "link",
+        "kind": "note",
         "unlock": "kaiMailUnlocked",
         "meta": {
           "email": "kaikamal0814@gmail.com",
@@ -462,7 +462,7 @@
         "body": "https://write.as/xp5dqdssxdevb",
         "time": "2026-12-31 22:00",
         "sender": "youth0205@gmail.com",
-        "kind": "link",
+        "kind": "note",
         "unlock": "yearEndEmailUnlocked",
         "meta": {
           "email": "youth0205@gmail.com",
