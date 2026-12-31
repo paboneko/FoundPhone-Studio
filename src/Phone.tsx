@@ -358,6 +358,10 @@ function PhoneRuntime({
       open("calendar");
       return;
     }
+    if (message.startsWith("备忘录：")) {
+      open("notes", "note-investigation-20260904");
+      return;
+    }
     const target = notificationContent(message, work.apps).appId;
     const itemId = message.includes("知名作家被发现在家中遇害") ? "naver-breaking-20260903" : "";
     open(target, itemId);
@@ -687,8 +691,10 @@ function PhoneRuntime({
                     } else if (key === "kaiMailUnlocked" && value === true) {
                       variables.kaiMailUnlocked = true;
                       notice = "邮件：收到来自 kaikamal0814@gmail.com 的新邮件";
-                    }
-                    else if (key === "memoUnlocked" && value === true) {
+                    } else if (key === "juniorConcernUnlocked" && value === true) {
+                      variables.juniorConcernUnlocked = true;
+                      notice = "KakaoTalk：后辈：前辈 您一个人真的没问题吗？";
+                    } else if (key === "memoUnlocked" && value === true) {
                       variables.memoUnlocked = true;
                       notice = "备忘录：调查笔记";
                     }
@@ -1240,9 +1246,15 @@ function AppContent({
   const back = () => {
     if (detail) {
       const returnedFromNews = detail.id === "naver-breaking-20260903";
+      const returnedFromKaiEmail =
+        app.id === "mail" &&
+        detail.id === "mail-kai-record" &&
+        state.read.includes("mail-kai-record") &&
+        state.variables.juniorConcernUnlocked !== true;
       setDetail(null);
       if (returnedFromNews && state.variables.directorUnlocked !== true)
         onUi?.("directorUnlocked", true);
+      if (returnedFromKaiEmail) onUi?.("juniorConcernUnlocked", true);
     } else if (thread) setThread("");
     else onBack();
   };
@@ -1323,7 +1335,18 @@ function AppContent({
             <small className="detail-meta">{detail.time} · {detail.sender}</small>
             <h2>{detail.title}</h2>
             {(detail.media || ["media", "social"].includes(app.engine)) && <Media item={detail} />}
-            <RichText value={detail.richText} fallback={detail.body} />
+            {app.id === "mail" && detail.id === "mail-kai-record" ? (
+              <a
+                className="mail-record-link"
+                href="https://write.as/08qur65rewn0b"
+                target="_blank"
+                rel="noreferrer"
+              >
+                点击查看休宁凯发送的记录 ↗
+              </a>
+            ) : (
+              <RichText value={detail.richText} fallback={detail.body} />
+            )}
             <dl className="item-metadata">
               {getFields(app.id).filter((f) => detail.meta?.[f.key]).map((f) => (
                 <div key={f.key}><dt>{f.label}</dt><dd>{detail.meta[f.key]}</dd></div>
