@@ -1288,7 +1288,7 @@ function PhoneRuntime({
             className="home-indicator"
             aria-label="返回桌面"
             onClick={() => {
-              if (gestureConsumed.current) return;
+              if (finalCallStage || gestureConsumed.current) return;
               if (locked) {
                 beginUnlock();
                 return;
