@@ -459,14 +459,16 @@
       {
         "id": "mail-youth-20261231",
         "title": "（无主题）",
-        "body": "",
+        "body": "https://write.as/xp5dqdssxdevb",
         "time": "2026-12-31 22:00",
         "sender": "youth0205@gmail.com",
-        "kind": "email",
+        "kind": "link",
         "unlock": "yearEndEmailUnlocked",
         "meta": {
           "email": "youth0205@gmail.com",
-          "from": "youth0205@gmail.com"
+          "from": "youth0205@gmail.com",
+          "url": "https://write.as/xp5dqdssxdevb",
+          "linkTitle": "邮件内容"
         }
       }
     ],
