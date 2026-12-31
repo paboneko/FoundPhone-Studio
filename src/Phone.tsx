@@ -703,7 +703,6 @@ function PhoneRuntime({
                     }
                     if (finalCallStage || current.variables.yearEndLocked === true) return;
                     const newsWasRead = current.read.includes("naver-breaking-20260903");
-                    if (current.variables.yearEndLocked === true) return;
                     if (app === "naver" && newsWasRead && current.variables.directorUnlocked !== true) {
                       const updatedUi = {
                         ...current.ui,
